@@ -11,7 +11,6 @@
 
   <!-- ============ NAVIGATION ============ -->
   <header class="nav">
-    <a class="brand" href="#top"><span class="brand-mark">◈</span> Nunes</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links">
       <a href="#about">About</a>
@@ -29,52 +28,63 @@
     <section class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow">Cybersecurity Portfolio</p>
-        <h1>Hi, I'm <span class="accent">Nunes</span>.</h1>
-        <!-- EDIT: one sentence on what you do / want to do -->
-        <p class="tagline">I break things in labs so I can defend them in production. Aspiring
-          <strong>[Security Analyst / Pentester / Cloud Security Engineer]</strong>.</p>
+        <div class="term" id="term">
+          <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><em>nunes@portfolio: ~</em></div>
+          <div class="term-body" id="term-body" aria-live="polite">
+            <p class="eyebrow terminal term-line"><span class="t-user">nunes@portfolio</span><span class="t-sep">:</span><span class="t-path">~</span><span class="t-sep">$</span> <span class="t-cmd"></span><span class="t-cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See my work</a>
-          <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="#about" data-term="about">Get to know me</a>
+          <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener" data-term="github">GitHub</a>
           <!-- EDIT: add your LinkedIn URL -->
           <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
           <!-- EDIT: put your CV in assets/ and keep this link, or delete it -->
-          <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="btn btn-ghost" href="assets/cv.pdf" data-term="cv">CV</a>
         </div>
         <ul class="status-row">
-          <li><span class="dot dot-green"></span> Open to opportunities</li>
-          <!-- EDIT: your location -->
-          <li>📍 [City, Country]</li>
-        </ul>
+          <li><span class="dot dot-green"></span> Open to new opportunities and a good chat</li>
+                  </ul>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about" class="section">
-      <h2 class="section-title"><span class="num">01</span> About</h2>
+      <h2 class="section-title">A bit about me</h2>
       <div class="about-grid">
         <div>
           <!-- EDIT: 2–3 short paragraphs about you -->
-          <p>I'm a cybersecurity enthusiast focused on <strong>[your focus area]</strong>. I learn by doing:
-            building home labs, solving CTF and Hack The Box challenges, and writing tools that automate
-            the boring parts of security work.</p>
-          <p>Before security, I [background: studies, previous job, how you got into security]. I'm now
-            working towards <strong>[next certification or goal]</strong>.</p>
+          <p><strong>I'm Hugo, and I learn by doing.</strong></p>
+          <p>I'm a developer with a decade of experience. I skipped university, not to rebel, but because I never
+            believed in learning from slides. So I came up with my own method. It has two simple steps:</p>
+          <ol class="method" style="padding-left:22px;margin:0 0 16px;color:var(--muted);font-size:1.05rem">
+            <li><strong>Break your head</strong> on the problem.</li>
+            <li><strong>Have a coffee</strong>, come back, and keep breaking your head.</li>
+          </ol>
+          <p>Repeat until it works. That loop has taught me every tool and built every system I've worked on
+            for the last decade.</p>
+          <p>Now I'm using the same method on cybersecurity. I've spent a decade building software. Now I want
+            to know how it breaks, and how to defend it.</p>
+          <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain
+            why I don't mind grinding through a hard problem. I like working with people who share what
+            they know and aren't afraid to ask questions.</p>
         </div>
-        <div class="stat-cards">
-          <!-- EDIT: replace with your real numbers, or delete cards you don't need -->
-          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Machines pwned</span></div>
-          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Rooms completed</span></div>
-          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Certifications</span></div>
-          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Projects shipped</span></div>
+        <div class="now-card">
+          <!-- EDIT: keep this up to date, it shows you're active -->
+          <h3>Right now I'm…</h3>
+          <ul>
+            <li><span>📚</span> Studying for <strong>[certification]</strong></li>
+            <li><span>🧪</span> Building <strong>[a lab or project]</strong></li>
+            <li><span>🎯</span> Looking for <strong>[the kind of role you want]</strong></li>
+            <li><span>📍</span> Based in <strong>[City, Country]</strong></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section">
-      <h2 class="section-title"><span class="num">02</span> Skills</h2>
+      <h2 class="section-title">What I work with</h2>
       <div class="skills-grid">
         <!-- EDIT: keep the groups that fit you, change the tags -->
         <div class="skill-card">
@@ -106,7 +116,7 @@
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section">
-      <h2 class="section-title"><span class="num">03</span> Projects</h2>
+      <h2 class="section-title">Things I've built</h2>
       <div class="card-grid">
 
         <!-- Copy one <article> block per project -->
@@ -115,8 +125,8 @@
             <h3>[Home Lab: SOC in a Box]</h3>
             <span class="pill pill-progress">In progress</span>
           </div>
-          <p>[What you built, why, and what you learned. E.g. a virtual lab with a domain controller,
-            attacker VM and SIEM to practise detecting real attacks.]</p>
+          <p>[Why you built it, what went wrong along the way, and what you learned. For example: "I wanted to see
+            what an attack looks like from the defender's side, so I set up a small network and attacked it myself."]</p>
           <ul class="tags small"><li>VirtualBox</li><li>Splunk</li><li>Sysmon</li></ul>
           <a class="card-link" href="#">Read more →</a>
         </article>
@@ -126,8 +136,7 @@
             <h3>[Security Tool / Script]</h3>
             <span class="pill pill-live">Live</span>
           </div>
-          <p>[A script or tool you wrote, e.g. a port scanner, log parser or phishing-email analyser.
-            Say what problem it solves.]</p>
+          <p>[A tool you wrote, and the annoying problem that made you write it.]</p>
           <ul class="tags small"><li>Python</li><li>CLI</li></ul>
           <a class="card-link" href="https://github.com/ArkonXX" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
@@ -149,8 +158,8 @@
 
     <!-- ============ LABS / WRITE-UPS ============ -->
     <section id="labs" class="section">
-      <h2 class="section-title"><span class="num">04</span> Labs &amp; Write-ups</h2>
-      <p class="section-intro">Walkthroughs of machines and challenges I've solved, focused on how I think, not just the flags.
+      <h2 class="section-title">Notes from the lab</h2>
+      <p class="section-intro">How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most.
         <!-- EDIT: your profile links -->
         <a href="#" target="_blank" rel="noopener">Hack The Box</a> ·
         <a href="#" target="_blank" rel="noopener">TryHackMe</a></p>
@@ -186,7 +195,7 @@
 
     <!-- ============ CERTIFICATIONS ============ -->
     <section id="certs" class="section">
-      <h2 class="section-title"><span class="num">05</span> Certifications &amp; Learning</h2>
+      <h2 class="section-title">What I'm learning</h2>
       <div class="timeline">
         <!-- EDIT: one <div class="tl-item"> per cert or course. Use done / progress / planned. -->
         <div class="tl-item done">
@@ -210,11 +219,11 @@
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact">
-      <h2 class="section-title"><span class="num">06</span> Contact</h2>
-      <p>Want to talk security, a role, or a collaboration? Reach out.</p>
+      <h2 class="section-title">Let's talk</h2>
+      <p>Whether it's a job, a project, or you just want to swap lab stories, I'd love to hear from you.</p>
       <div class="hero-actions center">
         <!-- EDIT: your contact email, or remove this button -->
-        <a class="btn btn-primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn btn-primary" href="mailto:you@example.com">Say hello</a>
         <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -223,7 +232,7 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Nunes · Built from scratch, hosted on GitHub Pages</p>
+    <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
   </footer>
 
   <script src="assets/script.js"></script>

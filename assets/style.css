@@ -25,7 +25,7 @@ strong { color: #fff; }
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: flex-end;
   padding: 14px 6vw;
   background: rgba(11, 16, 32, 0.85); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
@@ -156,3 +156,60 @@ strong { color: #fff; }
 .article code { font-family: var(--mono); color: var(--accent); }
 .article pre code { color: var(--text); }
 .callout { border-left: 3px solid var(--accent-2); background: var(--card); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+
+/* ---------- Human touch (v2) ---------- */
+.hero-grid { display: none; }
+.hero::before {
+  content: ""; position: absolute; width: 620px; height: 620px; right: -120px; top: 10%;
+  background: radial-gradient(circle, rgba(56, 232, 198, .18), rgba(124, 140, 255, .10) 45%, transparent 70%);
+  border-radius: 50%; filter: blur(10px);
+}
+.eyebrow { font-family: var(--font); text-transform: none; letter-spacing: 0; font-size: 1.05rem; color: var(--accent); }
+.tags li { font-family: var(--font); border-radius: 999px; }
+.platform, .tl-date { font-family: var(--font); }
+.about-grid p { font-size: 1.05rem; }
+.now-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.now-card h3 { color: #fff; margin-bottom: 14px; }
+.now-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.now-card li { display: flex; gap: 12px; color: var(--muted); }
+.now-card strong { color: var(--text); }
+
+/* ---------- Terminal prompt eyebrow ---------- */
+.eyebrow.terminal {
+  display: inline-flex; align-items: center; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 0.95rem; color: var(--text);
+  background: #060a16; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 14px;
+}
+.t-user { color: var(--accent); font-weight: 700; }
+.t-sep { color: var(--text); margin-right: 2px; }
+.t-path { color: var(--accent-2); font-weight: 700; }
+.terminal .t-sep:last-of-type { margin-right: 8px; }
+.t-cursor { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 6px; background: var(--accent); animation: t-blink 1s steps(1) infinite; }
+@keyframes t-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .t-cursor { animation: none; } }
+
+/* ---------- Readable hero tagline ---------- */
+.hero .tagline {
+  font-family: var(--font); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 400;
+  line-height: 1.55; color: var(--text); max-width: 620px;
+  margin: 18px 0 32px; letter-spacing: 0.005em;
+}
+.hero .tagline strong { color: var(--accent); font-weight: 600; }
+
+/* ---------- Terminal window (CV in the shell) ---------- */
+.term { background: #060a16; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 26px; max-width: 680px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.term-bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--danger); }
+.term-bar span:nth-child(2) { background: var(--warn); }
+.term-bar span:nth-child(3) { background: var(--accent); }
+.term-bar em { margin-left: 8px; font-style: normal; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.term-body { padding: 14px 16px; font-family: var(--mono); font-size: 0.9rem; line-height: 1.6; max-height: 420px; overflow-y: auto; }
+.term .eyebrow.terminal { display: flex; background: none; border: 0; padding: 0; margin: 0; }
+.term-line + .term-line, .term-out + .term-line { margin-top: 8px; }
+.t-cmd { color: #fff; }
+.term-out { color: var(--text); white-space: pre-wrap; margin: 6px 0 0; }
+.term-out .h { color: var(--accent); font-weight: 700; }
+.term-out .k { color: var(--accent-2); }
+.term-out .m { color: var(--muted); }
+.term-out a { color: var(--accent); text-decoration: underline; }
