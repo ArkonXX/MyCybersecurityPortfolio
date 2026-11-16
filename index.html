@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nunes | Cybersecurity Portfolio</title>
+  <meta name="description" content="Cybersecurity portfolio of Nunes: projects, lab write-ups, certifications and skills.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">◈</span> Nunes</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#labs">Labs</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Cybersecurity Portfolio</p>
+        <h1>Hi, I'm <span class="accent">Nunes</span>.</h1>
+        <!-- EDIT: one sentence on what you do / want to do -->
+        <p class="tagline">I break things in labs so I can defend them in production. Aspiring
+          <strong>[Security Analyst / Pentester / Cloud Security Engineer]</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">See my work</a>
+          <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
+          <!-- EDIT: add your LinkedIn URL -->
+          <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <!-- EDIT: put your CV in assets/ and keep this link, or delete it -->
+          <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+        </div>
+        <ul class="status-row">
+          <li><span class="dot dot-green"></span> Open to opportunities</li>
+          <!-- EDIT: your location -->
+          <li>📍 [City, Country]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2 class="section-title"><span class="num">01</span> About</h2>
+      <div class="about-grid">
+        <div>
+          <!-- EDIT: 2–3 short paragraphs about you -->
+          <p>I'm a cybersecurity enthusiast focused on <strong>[your focus area]</strong>. I learn by doing:
+            building home labs, solving CTF and Hack The Box challenges, and writing tools that automate
+            the boring parts of security work.</p>
+          <p>Before security, I [background: studies, previous job, how you got into security]. I'm now
+            working towards <strong>[next certification or goal]</strong>.</p>
+        </div>
+        <div class="stat-cards">
+          <!-- EDIT: replace with your real numbers, or delete cards you don't need -->
+          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Machines pwned</span></div>
+          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Rooms completed</span></div>
+          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Certifications</span></div>
+          <div class="stat"><span class="stat-num">00</span><span class="stat-label">Projects shipped</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><span class="num">02</span> Skills</h2>
+      <div class="skills-grid">
+        <!-- EDIT: keep the groups that fit you, change the tags -->
+        <div class="skill-card">
+          <h3>🛡️ Defensive</h3>
+          <ul class="tags">
+            <li>SIEM (Splunk / Elastic)</li><li>Log analysis</li><li>Incident response</li><li>Wireshark</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>⚔️ Offensive</h3>
+          <ul class="tags">
+            <li>Nmap</li><li>Burp Suite</li><li>Metasploit</li><li>Privilege escalation</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>🖥️ Systems &amp; Networks</h3>
+          <ul class="tags">
+            <li>Linux</li><li>Windows / Active Directory</li><li>TCP/IP</li><li>Firewalls</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>💻 Code &amp; Automation</h3>
+          <ul class="tags">
+            <li>Python</li><li>Bash</li><li>PowerShell</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span class="num">03</span> Projects</h2>
+      <div class="card-grid">
+
+        <!-- Copy one <article> block per project -->
+        <article class="card">
+          <div class="card-head">
+            <h3>[Home Lab: SOC in a Box]</h3>
+            <span class="pill pill-progress">In progress</span>
+          </div>
+          <p>[What you built, why, and what you learned. E.g. a virtual lab with a domain controller,
+            attacker VM and SIEM to practise detecting real attacks.]</p>
+          <ul class="tags small"><li>VirtualBox</li><li>Splunk</li><li>Sysmon</li></ul>
+          <a class="card-link" href="#">Read more →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>[Security Tool / Script]</h3>
+            <span class="pill pill-live">Live</span>
+          </div>
+          <p>[A script or tool you wrote, e.g. a port scanner, log parser or phishing-email analyser.
+            Say what problem it solves.]</p>
+          <ul class="tags small"><li>Python</li><li>CLI</li></ul>
+          <a class="card-link" href="https://github.com/ArkonXX" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>BudgetAPP For Dummies</h3>
+            <span class="pill pill-live">Live</span>
+          </div>
+          <!-- EDIT: describe this project, or remove the card if it doesn't fit a security portfolio -->
+          <p>[Short description of the app. If you can, mention any security work: input validation,
+            authentication, secrets handling.]</p>
+          <ul class="tags small"><li>[Tech]</li><li>[Tech]</li></ul>
+          <a class="card-link" href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ LABS / WRITE-UPS ============ -->
+    <section id="labs" class="section">
+      <h2 class="section-title"><span class="num">04</span> Labs &amp; Write-ups</h2>
+      <p class="section-intro">Walkthroughs of machines and challenges I've solved, focused on how I think, not just the flags.
+        <!-- EDIT: your profile links -->
+        <a href="#" target="_blank" rel="noopener">Hack The Box</a> ·
+        <a href="#" target="_blank" rel="noopener">TryHackMe</a></p>
+
+      <div class="writeup-list">
+        <!-- Copy one <a> block per write-up. Duplicate writeups/template.html for the page. -->
+        <a class="writeup" href="writeups/template.html">
+          <span class="platform">HTB</span>
+          <div class="writeup-body">
+            <h3>[Machine name]</h3>
+            <p>[One-line attack chain, e.g. exposed SMB share → leaked creds → sudo misconfig → root]</p>
+          </div>
+          <span class="diff diff-easy">Easy</span>
+        </a>
+        <a class="writeup" href="writeups/template.html">
+          <span class="platform">THM</span>
+          <div class="writeup-body">
+            <h3>[Room name]</h3>
+            <p>[What the room covered and the key technique you learned]</p>
+          </div>
+          <span class="diff diff-medium">Medium</span>
+        </a>
+        <a class="writeup" href="writeups/template.html">
+          <span class="platform">CTF</span>
+          <div class="writeup-body">
+            <h3>[CTF event: challenge name]</h3>
+            <p>[Category and how you solved it]</p>
+          </div>
+          <span class="diff diff-hard">Hard</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certs" class="section">
+      <h2 class="section-title"><span class="num">05</span> Certifications &amp; Learning</h2>
+      <div class="timeline">
+        <!-- EDIT: one <div class="tl-item"> per cert or course. Use done / progress / planned. -->
+        <div class="tl-item done">
+          <span class="tl-date">[2025]</span>
+          <h3>[Certification name]</h3>
+          <p>[Issuer]</p>
+          <a href="#" target="_blank" rel="noopener">Verify ↗</a>
+        </div>
+        <div class="tl-item progress">
+          <span class="tl-date">In progress</span>
+          <h3>[e.g. CompTIA Security+]</h3>
+          <p>[Expected date]</p>
+        </div>
+        <div class="tl-item planned">
+          <span class="tl-date">Planned</span>
+          <h3>[e.g. eJPT / BTL1 / OSCP]</h3>
+          <p>[Why this one is next]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title"><span class="num">06</span> Contact</h2>
+      <p>Want to talk security, a role, or a collaboration? Reach out.</p>
+      <div class="hero-actions center">
+        <!-- EDIT: your contact email, or remove this button -->
+        <a class="btn btn-primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Nunes · Built from scratch, hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
