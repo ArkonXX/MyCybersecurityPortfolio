@@ -213,3 +213,4 @@ strong { color: #fff; }
 .term-out .k { color: var(--accent-2); }
 .term-out .m { color: var(--muted); }
 .term-out a { color: var(--accent); text-decoration: underline; }
+.skill-card p { color: var(--muted); font-size: 0.95rem; }
