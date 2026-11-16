@@ -35,11 +35,11 @@ if ("IntersectionObserver" in window) {
 // ---------- Terminal: show the CV in the shell ----------
 const termBody = document.getElementById("term-body");
 const CV = [
-  '<span class="h"># Hugo Nunes</span> <span class="m">— Junior Security Analyst</span>',
+  '<span class="h"># Hugo Nunes</span> <span class="m">— Security Analyst</span>',
   '<span class="m">Portugal · open to new opportunities</span>',
   '',
   '<span class="h">## Experience</span>',
-  '<span class="k">2026 → now</span>   Junior Security Analyst · ABP Consultancy (InfoSec team)',
+  '<span class="k">2026 → now</span>   Security Analyst · ABP Consultancy (InfoSec team)',
   '<span class="k">[year] → 2026</span> Kafka DevOps Engineer · ABP Consultancy',
   '<span class="k">[years]</span>       [Role] · Montepio Gestão de Activos',
   '',
@@ -59,7 +59,7 @@ const ABOUT = [
   'nunes',
   '',
   '<span class="k">name</span>      Hugo Nunes',
-  '<span class="k">role</span>      Junior Security Analyst',
+  '<span class="k">role</span>      Security Analyst',
   '<span class="k">location</span>  Portugal',
   '<span class="k">background</span> developer for the last decade',
   '<span class="k">focus</span>     pentest / red team (and some blue team)',
