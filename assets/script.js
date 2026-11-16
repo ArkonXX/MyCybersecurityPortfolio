@@ -51,7 +51,7 @@ const CV = [
   'Breaking in · Defending · Building software · Linux &amp; Windows',
   '',
   '<span class="h">## Learning</span>',
-  'Hack The Box Academy · [certification in progress]',
+  'HTB CJCA (in progress) → HTB CPTS → OSCP (2027)',
   '',
   '<span class="m">→ full version: </span><a href="assets/cv.pdf" target="_blank" rel="noopener">cv.pdf</a>'
 ];
