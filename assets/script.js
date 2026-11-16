@@ -45,6 +45,7 @@ const CV = [
   '',
   '<span class="h">## Summary</span>',
   'Developer for the last decade, now moving into security.',
+  'Focus: pentesting &amp; red teaming, with time on the blue team too.',
   '',
   '<span class="h">## Stack</span>',
   'Kafka · Confluent / Conduktor · Docker · Linux · Python · UiPath · AWS (in training)',
@@ -61,6 +62,7 @@ const ABOUT = [
   '<span class="k">role</span>      Junior Security Analyst',
   '<span class="k">location</span>  Portugal',
   '<span class="k">background</span> developer for the last decade',
+  '<span class="k">focus</span>     pentest / red team (and some blue team)',
   '<span class="k">now</span>       learning security one lab at a time (HTB Academy)',
   '',
   '<span class="m">→ more: </span><a href="#about">cd ~/about</a>'
