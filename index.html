@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nunes | Cybersecurity Portfolio</title>
+  <meta name="description" content="Cybersecurity portfolio of Nunes: projects, lab write-ups, certifications and skills.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#labs">Labs</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="term" id="term">
+          <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><em>nunes@portfolio: ~</em></div>
+          <div class="term-body" id="term-body" aria-live="polite">
+            <p class="eyebrow terminal term-line"><span class="t-user">nunes@portfolio</span><span class="t-sep">:</span><span class="t-path">~</span><span class="t-sep">$</span> <span class="t-cmd"></span><span class="t-cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about" data-term="about">Get to know me</a>
+          <a class="btn btn-ghost" href="#labs">Lab</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ihnunes" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <ul class="status-row">
+          <li><span class="dot dot-green"></span> Open to new opportunities and a good chat</li>
+                  </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2 class="section-title">A bit about me</h2>
+      <div class="about-grid">
+        <div>
+          <!-- EDIT: 2–3 short paragraphs about you -->
+          <p><strong>I'm Hugo.</strong></p>
+          <p>I'm a developer with a decade of experience. I skipped university, not to rebel, but because I never
+            believed in learning from slides. So I came up with my own method. It's simple:</p>
+          <ol class="method" style="padding-left:22px;margin:0 0 16px;color:var(--muted);font-size:1.05rem">
+            <li><strong>Get stuck.</strong></li>
+            <li><strong>Have a coffee.</strong></li>
+            <li><strong>Go back to step 1.</strong></li>
+          </ol>
+          <p>That loop has taught me every tool I use and built every system I've worked on.</p>
+          <p>Now I'm using the same method on cybersecurity. I've spent my career building software. Now I want
+            to know how it breaks, and how to defend it. My focus is pentesting and red teaming, but I like
+            spending time on the blue team too, because knowing how to defend makes you better at attacking.</p>
+          <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain
+            why I don't mind grinding through a hard problem. I like working with people who share what
+            they know and aren't afraid to ask questions.</p>
+        </div>
+        <div class="now-card">
+          <!-- EDIT: keep this up to date, it shows you're active -->
+          <h3>Right now I'm…</h3>
+          <ul>
+            <li><span>📚</span> Studying for the <strong>CJCA exam</strong></li>
+            <li><span>🧭</span> Next up <strong>CPTS, then OSCP in 2027</strong></li>
+            <li><span>🎯</span> Focused on <strong>pentesting and red teaming</strong></li>
+            <li><span>📍</span> Based in <strong>Lisbon, Portugal</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <h2 class="section-title">What I work with</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>⚔️ Breaking in</h3>
+          <p>Recon and enumeration, web fuzzing, exploitation, and privilege escalation on Linux and Windows
+            machines. I practise on Hack The Box.</p>
+        </div>
+        <div class="skill-card">
+          <h3>🛡️ Defending</h3>
+          <p>I work as a Security Analyst, so I see what attacks look like from the other side.</p>
+        </div>
+        <div class="skill-card">
+          <h3>💻 Building</h3>
+          <p>A decade of software development. I read code, write scripts, and automate the boring parts.</p>
+        </div>
+        <div class="skill-card">
+          <h3>🖥️ Home turf</h3>
+          <p>Linux and Windows, both as a daily user and as a target.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Things I've built</h2>
+      <div class="card-grid">
+
+        <!-- Copy one <article> block per project -->
+        <article class="card">
+          <div class="card-head">
+            <h3>Home SOC</h3>
+            <span class="pill pill-progress">Planning</span>
+          </div>
+          <p>Still in the planning stage. The idea is a small home lab that watches for and detects the attacks
+            I launch from my own pentest toolset, so I can see both sides of the same attack.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>BudgetAPP For Dummies</h3>
+            <span class="pill pill-live">Live</span>
+          </div>
+          <p>My Excel budget started giving me problems, so I vibe coded my own app to replace it, and to help my
+            girlfriend manage her finances too. It runs at home and imports bank statements, but never connects to the bank.</p>
+          <ul class="tags small"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li></ul>
+          <a class="card-link" href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ LABS / WRITE-UPS ============ -->
+    <section id="labs" class="section">
+      <h2 class="section-title">Notes from the lab</h2>
+      <p class="section-intro">How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most.</p>
+
+      <div class="writeup-list">
+        <!-- LAB-NOTES:START (auto, do not edit) -->
+        <a class="writeup" href="writeups/lab/funnel.html">
+          <span class="platform">HTB</span>
+          <div class="writeup-body">
+            <h3>Funnel</h3>
+            <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <!-- LAB-NOTES:END -->
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certs" class="section">
+      <h2 class="section-title">What I'm learning</h2>
+      <div class="timeline">
+        <div class="tl-item progress">
+          <span class="tl-date">Studying now</span>
+          <h3>HTB CJCA</h3>
+          <p>Hack The Box Certified Junior Cybersecurity Associate. My first step, working through the path on HTB Academy.</p>
+        </div>
+        <div class="tl-item planned">
+          <span class="tl-date">Next</span>
+          <h3>HTB CPTS</h3>
+          <p>Hack The Box Certified Penetration Testing Specialist. A full pentest from recon to report.</p>
+        </div>
+        <div class="tl-item planned">
+          <span class="tl-date">2027</span>
+          <h3>OSCP</h3>
+          <p>OffSec Certified Professional. The classic hands-on pentesting exam.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title">Let's talk</h2>
+      <p>Whether it's a job, a project, or you just want to swap lab stories, I'd love to hear from you.</p>
+      <div class="hero-actions center">
+        <a class="btn btn-primary" href="mailto:ihnunes@outlook.pt">Say hello</a>
+        <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ihnunes" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

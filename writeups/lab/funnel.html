@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funnel | Notes from the lab</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Nunes</a>
+  </header>
+  <article class="article">
+    <a class="back" href="../../index.html#labs">← Back to all write-ups</a>
+    <h1>Funnel</h1>
+    <div class="meta">
+      <span class="platform">HTB</span>
+      <span class="diff diff-easy">Very Easy</span>
+      <span class="tl-date">Linux</span>
+      <span class="tl-date">2026-10-23</span>
+      
+    </div>
+    <blockquote>
+<p><strong>TL;DR:</strong> anonymous FTP → default password leaked in a mail backup → SSH as christine → local port forward → internal PostgreSQL → flag</p>
+</blockquote>
+<h2>Enumeration</h2>
+<p>I started with an nmap scan:</p>
+<pre><code class="language-bash">nmap -sCV 10.129.58.233
+</code></pre>
+<pre><code>PORT   STATE SERVICE VERSION
+21/tcp open  ftp     vsftpd 3.0.3
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_drwxr-xr-x    2 ftp      ftp          4096 Nov 28  2022 mail_backup
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.5 (Ubuntu Linux; protocol 2.0)
+</code></pre>
+<p>Two services: FTP and SSH. nmap shows that the FTP server <strong>allows anonymous login</strong>, and there's a folder called <code>mail_backup</code>.</p>
+<h2>Foothold</h2>
+<p>I logged in to the FTP server as <code>anonymous</code>:</p>
+<pre><code class="language-bash">ftp anonymous@10.129.58.233
+</code></pre>
+<p>With <code>ls</code> I found two files in <code>mail_backup</code>:</p>
+<p><img alt="Pasted image 20261023103311" src="img/funnel-pasted-image-20261023103311.png" /></p>
+<p>One of them had the company's default password: <code>funnel123#!#</code>. The user <strong>christine</strong> had never changed the default password:</p>
+<pre><code class="language-bash">ssh christine@10.129.58.233
+</code></pre>
+<h2>Privilege escalation</h2>
+<p>I was in as christine. With ss - socket statistics I looked at which services were listening locally:</p>
+<pre><code class="language-bash">sudo ss -tulpn
+</code></pre>
+<p>There was a postgresql on port <strong>5432</strong>, but only reachable from inside the machine. To get to it from my machine, I made a <strong>local port forward</strong> over SSH:</p>
+<pre><code class="language-bash">ssh -L 5432:localhost:5432 christine@10.129.58.233
+</code></pre>
+<p>Then, from my own machine, I connected to PostgreSQL as christine:</p>
+<pre><code class="language-bash">psql -h 127.0.0.1 -p 5432 -U christine
+</code></pre>
+<p>Inside there was a database called <code>secrets</code>, and the flag was in one of its tables.</p>
+<h2>Lessons learned</h2>
+<ul>
+<li><strong>For a defender:</strong> don't allow anonymous FTP, don't keep backups with passwords where anyone can reach them, and force users to change the default password on first login.</li>
+<li><strong>For me:</strong> a service that's "only internal" can be reached with a simple SSH port forward (<code>ssh -L</code>) once you have an account on the machine.</li>
+</ul>
+  </article>
+</body>
+</html>

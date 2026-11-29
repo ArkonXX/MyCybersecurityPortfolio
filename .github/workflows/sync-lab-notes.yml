@@ -1,0 +1,48 @@
+name: Sync lab notes
+
+# Reads only the lab and attachments folders of the SecOps Notes vault and
+# publishes the notes whose front matter says `status: complete`.
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours
+  workflow_dispatch:         # or run it now: Actions tab → Sync lab notes → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-lab-notes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the lab folder only
+        uses: actions/checkout@v4
+        with:
+          repository: ArkonXX/ObsidianRepo
+          token: ${{ secrets.LAB_NOTES_TOKEN }}
+          path: vault
+          sparse-checkout: |
+            SecOps Notes/05 - Labs & Writeups
+            SecOps Notes/99 - Attachments
+          sparse-checkout-cone-mode: true
+
+      - name: Build notes
+        run: |
+          pip install --quiet markdown pyyaml
+          python3 .github/scripts/sync_lab_notes.py "vault/SecOps Notes/05 - Labs & Writeups" "vault/SecOps Notes/99 - Attachments"
+          rm -rf vault
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add index.html writeups/lab
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Sync lab notes"
+          git pull --rebase
+          git push
