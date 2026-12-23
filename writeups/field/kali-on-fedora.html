@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kali tools on Fedora, without a VM | Field notes</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Nunes</a>
+  </header>
+  <article class="article">
+    <a class="back" href="../../index.html#field-notes">← Back to field notes</a>
+    <h1>Kali tools on Fedora, without a VM</h1>
+    <div class="meta">
+      <span class="platform">Linux</span>
+      <span class="tl-date">November 2026</span>
+    </div>
+
+    <h2>What I wanted</h2>
+    <p>I use Fedora every day, and I needed Kali's tools for my Hack The Box labs. The usual answer is a virtual machine. I didn't want one.</p>
+    <p>I went with <strong>Distrobox</strong> instead. It runs another Linux distribution in a container that shares the kernel, network and files with my own system. So I get Kali's packages in a normal terminal window:</p>
+<pre><code># create a container called "kali" from the official Kali image
+distrobox create --name kali --image docker.io/kalilinux/kali-rolling
+
+# open a shell inside it
+distrobox enter kali</code></pre>
+
+    <h2>What broke first: the installer</h2>
+    <p>I started installing the tools and <code>apt</code> kept failing, on one package after another. First <code>keyboard-configuration</code>, then <code>wireshark-common</code>, then others.</p>
+    <p>For several of them, the packages weren't the problem. My terminal was. I use kitty, which identifies itself as <code>xterm-kitty</code>. The container had never heard of it, so every package that tried to open a setup dialog crashed.</p>
+    <p>Installing kitty's terminal definition inside the container fixes that:</p>
+<pre><code># teach the container what an "xterm-kitty" terminal is
+sudo apt install kitty-terminfo</code></pre>
+    <p>If the half-installed packages get in the way, this finishes setting them up without any dialogs:</p>
+<pre><code># TERM: pretend to be a terminal the container knows
+# DEBIAN_FRONTEND: accept the defaults instead of asking
+# dpkg --configure -a: finish every package left half-installed
+sudo TERM=xterm-256color DEBIAN_FRONTEND=noninteractive dpkg --configure -a</code></pre>
+
+    <h2>What broke next: nmap</h2>
+    <p>With the tools installed, my nmap scan failed. A SYN scan needs to build raw network packets, and that takes real root privileges. By default the container runs as my normal user, so "root" inside it isn't root on the actual network.</p>
+    <p>There are two ways around it:</p>
+    <ul>
+      <li><strong>Use a different scan.</strong> <code>nmap -sT</code> makes normal TCP connections, so it needs no special privileges.</li>
+      <li><strong>Use a container with real root.</strong> I made a second one for this, called <code>kali-root</code>.</li>
+    </ul>
+<pre><code># --root: run this container with real root privileges
+distrobox create --root --name kali-root --image docker.io/kalilinux/kali-rolling</code></pre>
+
+    <h2>The catch</h2>
+    <div class="callout">Distrobox is convenient, but it is <strong>not isolation</strong>. The container can see my files and my network. In the root version, root inside is effectively root on my machine.</div>
+    <p>That's fine for running tools I trust. It's the wrong place to open something I don't.</p>
+
+    <h2>What I learned</h2>
+    <ul>
+      <li>Read the first error, not the last one. The same cause kept showing up under different package names.</li>
+      <li>"I'm root" depends on where you're standing. Root in a container and root on the host are different things.</li>
+      <li>Know what a tool doesn't protect you from before you rely on it.</li>
+    </ul>
+  </article>
+</body>
+</html>
