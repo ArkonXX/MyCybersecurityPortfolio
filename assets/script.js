@@ -15,6 +15,63 @@ if (toggle && links) {
   document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
 }
 
+// Side quest window: open a write-up on top of the page. The browser's back button closes it.
+const quest = document.querySelector(".quest");
+let leaving = false;
+
+// Called on popstate. True when the event belonged to the window, so the page should not scroll.
+function closeQuest() {
+  if (leaving) { leaving = false; return true; }
+  if (!quest || !quest.open) return false;
+  quest.close();
+  return true;
+}
+
+async function openQuest(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  const page = new DOMParser().parseFromString(await res.text(), "text/html");
+  const article = page.querySelector(".article");
+  if (!article) throw new Error("No write-up in " + url);
+  article.querySelectorAll("img[src]").forEach(i => { i.src = new URL(i.getAttribute("src"), url).href; });
+  article.querySelectorAll("a[href]").forEach(a => {
+    a.href = new URL(a.getAttribute("href"), url).href;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  const body = quest.querySelector(".quest-body");
+  quest.querySelector("h2").textContent = article.querySelector("h1").textContent;
+  quest.querySelector(".quest-full").href = url;
+  body.replaceChildren(article);
+  quest.showModal();
+  body.scrollTop = 0;
+  body.focus({ preventScroll: true });
+  history.pushState({ quest: true }, "");
+}
+
+if (quest && quest.showModal) {
+  let loading = false;
+  let opener = null;
+  document.querySelectorAll('a[href^="writeups/"]').forEach(a => a.addEventListener("click", async e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // let people open a new tab
+    e.preventDefault();
+    if (loading) return;
+    loading = true;
+    opener = a;
+    try { await openQuest(a.href); } catch { location.href = a.href; }
+    loading = false;
+  }));
+  quest.querySelector(".quest-close").addEventListener("click", () => quest.close());
+  quest.addEventListener("click", e => { // a click outside the window closes it
+    const b = quest.getBoundingClientRect();
+    if (e.target === quest && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) quest.close();
+  });
+  quest.addEventListener("close", () => {
+    if (opener) opener.focus({ preventScroll: true });
+    if (history.state && history.state.quest) { leaving = true; history.back(); }
+  });
+}
+
 // Quest log tabs. Without JS both panels simply show one after the other.
 const tabs = [...document.querySelectorAll(".tabs button")];
 const questLog = document.getElementById("quests");
@@ -65,7 +122,7 @@ if (tabs.length) {
   };
   openTab("certs");
   go(location.hash);
-  addEventListener("popstate", () => go(location.hash));
+  addEventListener("popstate", () => { if (!closeQuest()) go(location.hash); });
   document.querySelectorAll('a[href="#labs"], a[href="#certs"], a[href="#quests"]').forEach(a =>
     a.addEventListener("click", e => {
       e.preventDefault();

@@ -238,6 +238,16 @@
 
   </main>
 
+  <!-- Side quest window: script.js loads a write-up into it. Without JS the links open the full page. -->
+  <dialog class="quest" aria-labelledby="quest-name">
+    <div class="quest-bar">
+      <h2 id="quest-name"></h2>
+      <a class="quest-full" href="#">Full page</a>
+      <button type="button" class="quest-close">Close</button>
+    </div>
+    <div class="quest-body" tabindex="0" role="region" aria-labelledby="quest-name"></div>
+  </dialog>
+
   <footer class="footer">
     <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
   </footer>

@@ -165,6 +165,24 @@ code { font-family: var(--mono); font-size: .85em; }
 .article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 16px 0; }
 .article th, .article td { border: 1px solid #96b2ec; padding: 6px 12px; text-align: left; }
 
+/* ---------- Side quest window ---------- */
+.quest { width: min(980px, 100vw - 32px); height: min(900px, 100dvh - 48px); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; color: var(--ink);
+  border: 24px solid transparent; border-image: url("art/frame.png") 12 / 24px stretch; background: linear-gradient(var(--win-top), var(--win-bottom)) border-box; image-rendering: pixelated; }
+.quest[open] { display: flex; flex-direction: column; animation: quest-open .18s steps(5); }
+.quest::backdrop { background: rgba(20, 30, 78, .72); }
+@keyframes quest-open { from { transform: scaleY(.05); } }
+.quest-bar { display: flex; align-items: center; gap: 12px 24px; padding: 0 4px 12px; color: #fff; }
+.quest-bar h2 { flex: 1; font-size: 2rem; }
+.quest-full { font: 400 1.1rem var(--pixel); text-decoration-color: var(--yellow); }
+.quest-close { font: 400 1.1rem var(--pixel); min-height: 44px; padding: 0 18px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); cursor: pointer; }
+.quest-full:hover { color: var(--yellow); }
+.quest-close:hover { background: #fff; }
+.quest-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--sheet); }
+.quest-body:focus-visible { outline-offset: -3px; }
+.quest .article { width: auto; margin: 0; border: 0; box-shadow: none; padding: clamp(18px, 4vw, 40px); }
+.quest .back, .quest .article h1 { display: none; }
+html:has(.quest[open]) { overflow: hidden; }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1000px) {
   .crystals { grid-template-columns: 1fr; }
@@ -181,6 +199,9 @@ code { font-family: var(--mono); font-size: .85em; }
   .title { left: var(--gutter); top: 24px; }
   .title h1 { font-size: clamp(3rem, 15.5vw, 5rem); }
   .tabs button { flex: 1; padding: 12px 8px; }
+  .quest { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-width: 16px; border-image-width: 16px; }
+  .quest-bar { gap: 12px 16px; }
+  .quest-bar h2 { font-size: 1.6rem; }
   .opening, .items, .status { grid-template-columns: 1fr; }
   .status { gap: 24px; }
   .window { padding: 0; border-width: 20px; border-image-width: 20px; }
