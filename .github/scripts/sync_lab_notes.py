@@ -92,7 +92,7 @@ def page(n, body_html):
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Nunes</a>
+    <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Hugo Nunes</a>
   </header>
   <article class="article">
     <a class="back" href="../../index.html#labs">← Back to the quest log</a>
