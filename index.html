@@ -15,6 +15,7 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="nav-links" id="menu">
       <a href="#quests">Quest log</a>
+      <a href="#labs">Side quests</a>
       <a href="#skills">Party</a>
       <a href="#projects">Workshop</a>
       <a href="#about">Status</a>
@@ -45,6 +46,7 @@
         </div>
         <ul class="window command">
           <li><a href="#quests">Quest log</a></li>
+          <li><a href="#labs">Side quests</a></li>
           <li><a href="#skills">Party</a></li>
           <li><a href="#projects">Workshop</a></li>
           <li><a href="#about">Status</a></li>
@@ -57,8 +59,15 @@
     <section id="quests" class="section">
       <h2 class="section-title">Quest log</h2>
 
+      <!-- script.js turns the two panels into tabs. #certs and #labs open them directly. -->
+      <div class="tabs" hidden>
+        <button type="button" id="tab-certs" aria-controls="certs">Main quest</button>
+        <button type="button" id="tab-labs" aria-controls="labs">Side quests</button>
+      </div>
+
       <!-- Main quest: certifications. When one is done, use crystal-lit.png and write "Cleared". -->
-      <h3 class="sub" id="certs">Main quest: certifications</h3>
+      <div class="panel" id="certs">
+      <h3 class="sub">Main quest: certifications</h3>
       <p>Three crystals, in order.</p>
       <ol class="window crystals">
         <li class="now">
@@ -86,8 +95,10 @@
           </div>
         </li>
       </ol>
+      </div>
 
-      <h3 class="sub" id="labs">Side quests: lab write-ups</h3>
+      <div class="panel" id="labs">
+      <h3 class="sub">Side quests: lab write-ups</h3>
       <p>How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most.</p>
       <div class="window">
       <div class="writeup-list">
@@ -111,6 +122,7 @@
           <span class="diff diff-easy">Very Easy</span>
         </a>
         <!-- LAB-NOTES:END -->
+      </div>
       </div>
       </div>
     </section>

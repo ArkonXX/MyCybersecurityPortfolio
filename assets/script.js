@@ -15,12 +15,71 @@ if (toggle && links) {
   document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
 }
 
+// Quest log tabs. Without JS both panels simply show one after the other.
+const tabs = [...document.querySelectorAll(".tabs button")];
+const questLog = document.getElementById("quests");
+let current = "";
+let openPanel = "";
+
+function markNav() {
+  const id = current === "quests" && openPanel === "labs" ? "labs" : current;
+  document.querySelectorAll(".nav-links a").forEach(a =>
+    a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+}
+
+function openTab(id) {
+  openPanel = id;
+  tabs.forEach(t => {
+    const on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  markNav();
+}
+
+if (tabs.length) {
+  const bar = tabs[0].parentElement;
+  bar.hidden = false;
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Quest log");
+  questLog.classList.add("tabbed");
+  tabs.forEach((t, i) => {
+    const panel = document.getElementById(t.getAttribute("aria-controls"));
+    t.setAttribute("role", "tab");
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", t.id);
+    t.addEventListener("click", () => openTab(panel.id));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + 1) % tabs.length]; // two tabs, so both arrows swap
+      openTab(next.getAttribute("aria-controls"));
+      next.focus();
+    });
+  });
+  const go = hash => {
+    const id = { "#labs": "labs", "#certs": "certs", "#quests": "certs" }[hash];
+    if (!id) return;
+    openTab(id);
+    questLog.scrollIntoView();
+  };
+  openTab("certs");
+  go(location.hash);
+  addEventListener("popstate", () => go(location.hash));
+  document.querySelectorAll('a[href="#labs"], a[href="#certs"], a[href="#quests"]').forEach(a =>
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, "", a.hash);
+      go(a.hash);
+    }));
+}
+
 // Highlight the section being read in the nav
 if (links && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
-    links.querySelectorAll("a").forEach(a =>
-      a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    current = e.target.id;
+    markNav();
   }), { rootMargin: "-40% 0px -55% 0px" });
   document.querySelectorAll("main > section").forEach(s => io.observe(s));
 }
