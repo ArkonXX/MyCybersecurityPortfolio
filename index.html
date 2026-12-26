@@ -3,142 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nunes | Cybersecurity Portfolio</title>
-  <meta name="description" content="Cybersecurity portfolio of Nunes: projects, lab write-ups, certifications and skills.">
+  <title>Hugo Nunes | Security Analyst</title>
+  <meta name="description" content="Hugo Nunes, security analyst in Lisbon: lab write-ups, projects, certifications and skills, told as a JRPG quest log.">
+  <link rel="icon" href="assets/art/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-  <!-- ============ NAVIGATION ============ -->
   <header class="nav">
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#labs">Labs</a>
-      <a href="#field-notes">Field Notes</a>
-      <a href="#certs">Certifications</a>
+    <a class="brand" href="#top">Nunes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu">
+      <a href="#quests">Quest log</a>
+      <a href="#skills">Party</a>
+      <a href="#projects">Workshop</a>
+      <a href="#about">Status</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-content">
-        <div class="term" id="term">
-          <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><em>nunes@portfolio: ~</em></div>
-          <div class="term-body" id="term-body" aria-live="polite">
-            <p class="eyebrow terminal term-line"><span class="t-user">nunes@portfolio</span><span class="t-sep">:</span><span class="t-path">~</span><span class="t-sep">$</span> <span class="t-cmd"></span><span class="t-cursor" aria-hidden="true"></span></p>
+    <!-- ============ TITLE SCREEN ============ -->
+    <div class="hero">
+      <div class="scene">
+        <div class="stage" aria-hidden="true">
+          <img class="cloud cloud-a" src="assets/art/cloud.png" alt="">
+          <img class="cloud cloud-b" src="assets/art/cloud.png" alt="">
+          <img class="traveller" src="assets/art/hero.png" alt="">
+          <img class="tram" src="assets/art/tram.png" alt="">
+        </div>
+        <div class="title">
+          <h1>Hugo Nunes</h1>
+          <p>Security analyst in Lisbon, training in pentesting and red teaming</p>
+        </div>
+      </div>
+      <div class="opening">
+        <div class="window dialogue">
+          <p class="speaker">Nunes</p>
+          <p data-type>I've spent my career building software. Now I want to know how it breaks, and how to defend it.</p>
+        </div>
+        <ul class="window command">
+          <li><a href="#quests">Quest log</a></li>
+          <li><a href="#skills">Party</a></li>
+          <li><a href="#projects">Workshop</a></li>
+          <li><a href="#about">Status</a></li>
+          <li><a href="#contact">Talk</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ QUEST LOG ============ -->
+    <section id="quests" class="section">
+      <h2 class="section-title">Quest log</h2>
+
+      <!-- Main quest: certifications. When one is done, use crystal-lit.png and write "Cleared". -->
+      <h3 class="sub" id="certs">Main quest: certifications</h3>
+      <p>Three crystals, in order.</p>
+      <ol class="window crystals">
+        <li class="now">
+          <img src="assets/art/crystal-lit.png" alt="">
+          <div>
+            <span class="state">Studying now</span>
+            <h3>HTB CJCA</h3>
+            <p>Hack The Box Certified Junior Cybersecurity Associate. My first step, working through the path on HTB Academy.</p>
           </div>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#about" data-term="about">Get to know me</a>
-          <a class="btn btn-ghost" href="#labs">Lab</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ihnunes" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-        <ul class="status-row">
-          <li><span class="dot dot-green"></span> Open to new opportunities and a good chat</li>
-                  </ul>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="section">
-      <h2 class="section-title">A bit about me</h2>
-      <div class="about-grid">
-        <div>
-          <!-- EDIT: 2–3 short paragraphs about you -->
-          <p><strong>I'm Hugo.</strong></p>
-          <p>I'm a developer with a decade of experience. I skipped university, not to rebel, but because I never
-            believed in learning from slides. So I came up with my own method. It's simple:</p>
-          <ol class="method" style="padding-left:22px;margin:0 0 16px;color:var(--muted);font-size:1.05rem">
-            <li><strong>Get stuck.</strong></li>
-            <li><strong>Have a coffee.</strong></li>
-            <li><strong>Go back to step 1.</strong></li>
-          </ol>
-          <p>That loop has taught me every tool I use and built every system I've worked on.</p>
-          <p>Now I'm using the same method on cybersecurity. I've spent my career building software. Now I want
-            to know how it breaks, and how to defend it. My focus is pentesting and red teaming, but I like
-            spending time on the blue team too, because knowing how to defend makes you better at attacking.</p>
-          <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain
-            why I don't mind grinding through a hard problem. I like working with people who share what
-            they know and aren't afraid to ask questions.</p>
-        </div>
-        <div class="now-card">
-          <!-- EDIT: keep this up to date, it shows you're active -->
-          <h3>Right now I'm…</h3>
-          <ul>
-            <li><span>📚</span> Studying for the <strong>CJCA exam</strong></li>
-            <li><span>🧭</span> Next up <strong>CPTS, then OSCP in 2027</strong></li>
-            <li><span>🎯</span> Focused on <strong>pentesting and red teaming</strong></li>
-            <li><span>📍</span> Based in <strong>Lisbon, Portugal</strong></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="section">
-      <h2 class="section-title">What I work with</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>⚔️ Breaking in</h3>
-          <p>Recon and enumeration, web fuzzing, exploitation, and privilege escalation on Linux and Windows
-            machines. I practise on Hack The Box.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🛡️ Defending</h3>
-          <p>I work as a Security Analyst, so I see what attacks look like from the other side.</p>
-        </div>
-        <div class="skill-card">
-          <h3>💻 Building</h3>
-          <p>A decade of software development. I read code, write scripts, and automate the boring parts.</p>
-        </div>
-        <div class="skill-card">
-          <h3>🖥️ Home turf</h3>
-          <p>Linux and Windows, both as a daily user and as a target.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="section">
-      <h2 class="section-title">Things I've built</h2>
-      <div class="card-grid">
-
-        <!-- Copy one <article> block per project -->
-        <article class="card">
-          <div class="card-head">
-            <h3>Home SOC</h3>
-            <span class="pill pill-progress">Planning</span>
+        </li>
+        <li>
+          <img src="assets/art/crystal-next.png" alt="">
+          <div>
+            <span class="state">Next</span>
+            <h3>HTB CPTS</h3>
+            <p>Hack The Box Certified Penetration Testing Specialist. A full pentest from recon to report.</p>
           </div>
-          <p>Still in the planning stage. The idea is a small home lab that watches for and detects the attacks
-            I launch from my own pentest toolset, so I can see both sides of the same attack.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>BudgetAPP For Dummies</h3>
-            <span class="pill pill-live">Live</span>
+        </li>
+        <li>
+          <img src="assets/art/crystal-far.png" alt="">
+          <div>
+            <span class="state">2027</span>
+            <h3>OSCP</h3>
+            <p>OffSec Certified Professional. The classic hands-on pentesting exam.</p>
           </div>
-          <p>My Excel budget started giving me problems, so I vibe coded my own app to replace it, and to help my
-            girlfriend manage her finances too. It runs at home and imports bank statements, but never connects to the bank.</p>
-          <ul class="tags small"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li></ul>
-          <a class="card-link" href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
+        </li>
+      </ol>
 
-      </div>
-    </section>
-
-    <!-- ============ LABS / WRITE-UPS ============ -->
-    <section id="labs" class="section">
-      <h2 class="section-title">Notes from the lab</h2>
-      <p class="section-intro">How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most.</p>
-
+      <h3 class="sub" id="labs">Side quests: lab write-ups</h3>
+      <p>How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most.</p>
+      <div class="window">
       <div class="writeup-list">
         <!-- LAB-NOTES:START (auto, do not edit) -->
         <a class="writeup" href="writeups/lab/oopsie.html">
@@ -146,6 +97,7 @@
           <div class="writeup-body">
             <h3>Oopsie</h3>
             <p>IDOR + cookie tampering to super admin, PHP upload RCE, credential reuse, SUID path traversal to root</p>
+            <p class="loot"><b>Loot</b> Think outside the box, and enumerate SUID binaries early — it would have saved me half an hour.</p>
           </div>
           <span class="diff diff-easy">Very Easy</span>
         </a>
@@ -154,41 +106,106 @@
           <div class="writeup-body">
             <h3>Funnel</h3>
             <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
+            <p class="loot"><b>Loot</b> A service that&#x27;s &quot;only internal&quot; can be reached with a simple SSH port forward once you have an account on the machine.</p>
           </div>
           <span class="diff diff-easy">Very Easy</span>
         </a>
         <!-- LAB-NOTES:END -->
       </div>
-    </section>
-
-    <!-- ============ FIELD NOTES ============ -->
-    <section id="field-notes" class="section">
-      <h2 class="section-title">Field notes</h2>
-      <p class="section-intro">Stories from things I've worked on: what I was trying to do, what broke, and what I took from it.</p>
-
-      <div class="writeup-list">
-        <!-- Copy one <a class="writeup"> block per story, newest first. Page template: writeups/field/template.html -->
       </div>
     </section>
 
-    <!-- ============ CERTIFICATIONS ============ -->
-    <section id="certs" class="section">
-      <h2 class="section-title">What I'm learning</h2>
-      <div class="timeline">
-        <div class="tl-item progress">
-          <span class="tl-date">Studying now</span>
-          <h3>HTB CJCA</h3>
-          <p>Hack The Box Certified Junior Cybersecurity Associate. My first step, working through the path on HTB Academy.</p>
+    <!-- ============ PARTY (skills) ============ -->
+    <section id="skills" class="section">
+      <h2 class="section-title">Party</h2>
+      <p class="section-intro">What I work with. It's a party of one, so I play every job.</p>
+      <ul class="window party">
+        <li>
+          <img src="assets/art/breaker.png" alt="">
+          <div>
+            <span class="job">Thief</span>
+            <h3>Breaking in</h3>
+            <p>Recon and enumeration, web fuzzing, exploitation, and privilege escalation on Linux and Windows machines. I practise on Hack The Box.</p>
+            <p class="proof">Used in <a href="writeups/lab/oopsie.html">Oopsie</a> and <a href="writeups/lab/funnel.html">Funnel</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/art/defender.png" alt="">
+          <div>
+            <span class="job">Knight</span>
+            <h3>Defending</h3>
+            <p>I work as a Security Analyst, so I see what attacks look like from the other side.</p>
+            <p class="proof">This one's the day job</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/art/builder.png" alt="">
+          <div>
+            <span class="job">Engineer</span>
+            <h3>Building</h3>
+            <p>A decade of software development. I read code, write scripts, and automate the boring parts.</p>
+            <p class="proof">Used in <a href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">BudgetAPP For Dummies</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/art/local.png" alt="">
+          <div>
+            <span class="job">Beastmaster</span>
+            <h3>Home turf</h3>
+            <p>Linux and Windows, both as a daily user and as a target.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ WORKSHOP (projects) ============ -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Workshop</h2>
+      <p class="section-intro">Things I've built, and one still on the drawing board.</p>
+      <div class="items">
+        <!-- Copy one <article> block per project -->
+        <article class="window">
+          <span class="state state-live">Live</span>
+          <h3>BudgetAPP For Dummies</h3>
+          <p>My Excel budget started giving me problems, so I vibe coded my own app to replace it, and to help my girlfriend manage her finances too. It runs at home and imports bank statements, but never connects to the bank.</p>
+          <p class="stack">React, TypeScript, Node.js, SQLite, Docker</p>
+          <p><a href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">View on GitHub</a></p>
+        </article>
+        <article class="window">
+          <span class="state">Planning</span>
+          <h3>Home SOC</h3>
+          <p>A small home lab that watches for and detects the attacks I launch from my own pentest toolset, so I can see both sides of the same attack.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Field notes: add a section here when the first story is ready. Page template: writeups/field/template.html -->
+
+    <!-- ============ STATUS (about) ============ -->
+    <section id="about" class="section">
+      <h2 class="section-title">Status</h2>
+      <p class="section-intro">A bit about me.</p>
+      <div class="window status">
+        <div class="status-card">
+          <img src="assets/art/hero.png" alt="">
+          <dl>
+            <dt>Name</dt><dd>Hugo Nunes</dd>
+            <dt>Job</dt><dd>Security Analyst</dd>
+            <dt>Previous job</dt><dd>Software developer, ten years</dd>
+            <dt>Location</dt><dd>Lisbon, Portugal</dd>
+            <dt>Current quest</dt><dd>CJCA exam</dd>
+          </dl>
         </div>
-        <div class="tl-item planned">
-          <span class="tl-date">Next</span>
-          <h3>HTB CPTS</h3>
-          <p>Hack The Box Certified Penetration Testing Specialist. A full pentest from recon to report.</p>
-        </div>
-        <div class="tl-item planned">
-          <span class="tl-date">2027</span>
-          <h3>OSCP</h3>
-          <p>OffSec Certified Professional. The classic hands-on pentesting exam.</p>
+        <div class="bio">
+          <p>I skipped university, not to rebel, but because I never believed in learning from slides. So I came up with my own method. It's simple:</p>
+          <ol class="method">
+            <li>Get stuck.</li>
+            <li>Have a coffee.</li>
+            <li>Go back to step 1.</li>
+          </ol>
+          <p>That loop has taught me every tool I use and built every system I've worked on. Now I'm using the same method on cybersecurity.</p>
+          <p>My focus is pentesting and red teaming, but I like spending time on the blue team too, because knowing how to defend makes you better at attacking.</p>
+          <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain why I don't mind grinding through a hard problem, or why this site looks like this. I like working with people who share what they know and aren't afraid to ask questions.</p>
         </div>
       </div>
     </section>
@@ -196,11 +213,14 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact">
       <h2 class="section-title">Let's talk</h2>
-      <p>Whether it's a job, a project, or you just want to swap lab stories, I'd love to hear from you.</p>
-      <div class="hero-actions center">
-        <a class="btn btn-primary" href="mailto:ihnunes@outlook.pt">Say hello</a>
-        <a class="btn btn-ghost" href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ihnunes" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="section-intro">Open to new opportunities and a good chat.</p>
+      <div class="window">
+        <p>Whether it's a job, a project, or you just want to swap lab stories, I'd love to hear from you.</p>
+        <ul class="command">
+          <li><a href="mailto:ihnunes@outlook.pt">Send an email</a></li>
+          <li><a href="https://www.linkedin.com/in/ihnunes" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/ArkonXX" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
       </div>
     </section>
 

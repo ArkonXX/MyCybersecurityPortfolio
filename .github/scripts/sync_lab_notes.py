@@ -65,6 +65,17 @@ def body_to_html(body, attachments, img_out, slug):
     return markdown.markdown(body, extensions=["fenced_code", "tables"])
 
 
+def lesson(body):
+    """First sentence of the note's "**For me:**" lesson, as plain text for the card."""
+    m = re.search(r"\*\*For me:\*\*\s*(.+)", body)
+    if not m:
+        return ""
+    text = re.sub(r"\s*\(`[^`]*`\)", "", m.group(1))  # drop commands in brackets
+    text = re.sub(r"[*`]", "", text).strip()
+    text = re.split(r"(?<=[.!?])\s", text)[0]
+    return text[:1].upper() + text[1:]
+
+
 def page(n, body_html):
     status = "" if n["full"] else '<span class="pill pill-progress">In progress</span>'
     content = body_html if n["full"] else (
@@ -84,7 +95,7 @@ def page(n, body_html):
     <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Nunes</a>
   </header>
   <article class="article">
-    <a class="back" href="../../index.html#labs">← Back to all write-ups</a>
+    <a class="back" href="../../index.html#labs">← Back to the quest log</a>
     <h1>{e(n["name"])}</h1>
     <div class="meta">
       <span class="platform">{e(n["platform"])}</span>
@@ -105,12 +116,14 @@ def card(n):
         line = n["summary"] or f'{n["os"]} machine. Read how I solved it.'
     else:
         line = f'{n["os"]} machine, in progress. Write-up coming once it retires.'
+    learned = lesson(n["body"]) if n["full"] else ""
+    loot = f'\n            <p class="loot"><b>Loot</b> {e(learned)}</p>' if learned else ""
     return f"""
         <a class="writeup" href="writeups/lab/{n["slug"]}.html">
           <span class="platform">{e(n["platform"])}</span>
           <div class="writeup-body">
             <h3>{e(n["name"])}</h3>
-            <p>{e(line)}</p>
+            <p>{e(line)}</p>{loot}
           </div>
           <span class="diff {n["diff_cls"]}">{e(n["difficulty"])}</span>
         </a>"""
