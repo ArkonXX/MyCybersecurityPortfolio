@@ -27,21 +27,33 @@
 
     <!-- ============ TITLE SCREEN ============ -->
     <div class="hero">
-      <div class="scene">
-        <div class="stage" aria-hidden="true">
-          <img class="cloud cloud-a" src="assets/art/cloud.png" alt="">
-          <img class="cloud cloud-b" src="assets/art/cloud.png" alt="">
-          <img class="traveller" src="assets/art/hero.png" alt="">
-          <img class="tram" src="assets/art/tram.png" alt="">
+      <div class="scene won">
+        <div class="leds" aria-hidden="true"></div>
+        <h1 class="title">Hugo Nunes</h1>
+        <div class="boss" aria-hidden="true">
+          <div class="foe"><span>Oopsie</span><i class="hp"><b></b></i></div>
+          <img class="boss-up" src="assets/art/boss.png" alt="">
+          <img class="boss-down" src="assets/art/boss-down.png" alt="">
         </div>
-        <div class="title">
-          <h1>Hugo Nunes</h1>
-        </div>
+        <img class="player" src="assets/art/hero.png" alt="" aria-hidden="true">
+        <img class="fx" src="assets/art/fx-scan.png" alt="" aria-hidden="true">
       </div>
       <div class="opening">
-        <div class="window dialogue">
-          <p class="speaker">Nunes</p>
-          <p data-type>I've spent my career building software. Now I want to know how it breaks, and how to defend it.</p>
+        <!-- The battle replays the Oopsie pentest. One <li> per move: data-fx is the picture in assets/art, data-hp what the boss has left. -->
+        <div class="window battle">
+          <h2 class="sr-only">A pentest, as a boss battle</h2>
+          <ol class="moves">
+            <li data-fx="scan" data-hp="88"><b>Recon</b> <span>Nunes casts nmap. Two ports open: SSH and a web server.</span></li>
+            <li data-fx="id" data-hp="70"><b>Enumeration</b> <span>Nunes changes one id in the URL. The super admin's access ID falls out.</span></li>
+            <li data-fx="cookie" data-hp="52"><b>Exploitation</b> <span>Nunes throws a tampered cookie. The server believes every word of it.</span></li>
+            <li data-fx="shell" data-hp="30"><b>Foothold</b> <span>Nunes uploads a PHP reverse shell. A shell opens as www-data.</span></li>
+            <li data-fx="key" data-hp="0"><b>Privilege escalation</b> <span>A reused password, then a careless SUID binary. The root flag is Nunes's.</span></li>
+            <li data-fx="report" data-hp="0"><b>Report</b> <span>Oopsie is down. Nunes writes it all up, so a defender can fix it.</span></li>
+          </ol>
+          <p class="battle-bar">
+            <a href="writeups/lab/oopsie.html">Read the write-up</a>
+            <button type="button" class="battle-button" hidden>Skip</button>
+          </p>
         </div>
         <ul class="window command">
           <li><a href="#quests">Quest log</a></li>
@@ -215,6 +227,7 @@
             <li>Go back to step 1.</li>
           </ol>
           <p>That loop has taught me every tool I use and built every system I've worked on. Now I'm using the same method on cybersecurity.</p>
+          <p>I've spent my career building software. Now I want to know how it breaks, and how to defend it.</p>
           <p>My focus is pentesting and red teaming, but I like spending time on the blue team too, because knowing how to defend makes you better at attacking.</p>
           <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain why I don't mind grinding through a hard problem, or why this site looks like this. I like working with people who share what they know and aren't afraid to ask questions.</p>
         </div>

@@ -141,32 +141,105 @@ if (links && "IntersectionObserver" in window) {
   document.querySelectorAll("main > section").forEach(s => io.observe(s));
 }
 
-// Dialogue box: type the text out. Click it to skip. The text is in the HTML, so it works without JS.
-const line = document.querySelector("[data-type]");
-if (line && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const text = line.textContent.trim();
-  const spoken = document.createElement("span");
-  spoken.setAttribute("aria-hidden", "true");
-  text.split(" ").forEach((word, i) => {
-    if (i) spoken.append(" ");
-    const w = document.createElement("span");
-    w.style.whiteSpace = "nowrap";
-    [...word].forEach(ch => { const c = document.createElement("i"); c.textContent = ch; w.append(c); });
-    spoken.append(w);
+// Title screen: replay a real pentest as a boss battle. Without JS, or with reduced motion,
+// the whole log shows at once and the boss is already down.
+const battle = document.querySelector(".battle");
+if (battle) {
+  const scene = document.querySelector(".scene");
+  const boss = scene.querySelector(".boss");
+  const player = scene.querySelector(".player");
+  const fx = scene.querySelector(".fx");
+  const hp = scene.querySelector(".hp b");
+  const button = battle.querySelector(".battle-button");
+  const moves = [...battle.querySelectorAll(".moves li")];
+  let run = 0; // goes up on every start or skip, which stops the previous replay
+
+  // Restart a CSS animation class
+  const flash = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
+  const clear = () => {
+    boss.classList.remove("hit");
+    player.classList.remove("act");
+    fx.classList.remove("fly", "raise");
+  };
+
+  // Wrap each letter once, so text can appear without moving the layout
+  const letters = moves.map(li => {
+    const line = li.querySelector("span");
+    const text = line.textContent;
+    const shown = document.createElement("span");
+    shown.setAttribute("aria-hidden", "true");
+    text.split(" ").forEach((word, i) => {
+      if (i) shown.append(" ");
+      const w = document.createElement("span");
+      w.style.whiteSpace = "nowrap";
+      [...word].forEach(ch => { const c = document.createElement("i"); c.className = "on"; c.textContent = ch; w.append(c); });
+      shown.append(w);
+    });
+    const spoken = document.createElement("span");
+    spoken.className = "sr-only";
+    spoken.textContent = text;
+    line.replaceChildren(spoken, shown);
+    return [...shown.querySelectorAll("i")];
   });
-  line.setAttribute("role", "text");
-  line.setAttribute("aria-label", text);
-  line.replaceChildren(spoken);
-  const chars = [...spoken.querySelectorAll("i")];
-  let n = 0;
-  const timer = setInterval(() => {
-    if (n >= chars.length) return clearInterval(timer);
-    chars[n++].classList.add("on");
-  }, 24);
-  line.closest(".window").addEventListener("click", () => {
-    clearInterval(timer);
-    chars.forEach(c => c.classList.add("on"));
-  });
+
+  // Jump to the last line
+  const skip = () => {
+    run++;
+    clear();
+    moves.forEach((m, i) => m.classList.toggle("now", i === moves.length - 1));
+    letters.flat().forEach(c => c.classList.add("on"));
+    fx.src = "assets/art/fx-report.png";
+    fx.classList.add("raise");
+    scene.classList.add("won");
+    hp.style.width = "0";
+    button.textContent = "Replay";
+  };
+
+  const play = async () => {
+    const mine = ++run;
+    // Waits, then says whether this replay is still the current one
+    const wait = ms => new Promise(done => setTimeout(() => done(mine === run), ms));
+    clear();
+    scene.classList.remove("won");
+    battle.classList.add("playing");
+    hp.style.width = "100%";
+    hp.classList.remove("low");
+    button.textContent = "Skip";
+    moves.forEach(m => m.classList.remove("now"));
+    letters.flat().forEach(c => c.classList.remove("on"));
+    if (!await wait(700)) return;
+
+    for (const [i, move] of moves.entries()) {
+      moves.forEach(m => m.classList.toggle("now", m === move));
+      const last = i === moves.length - 1;
+      fx.src = "assets/art/fx-" + move.dataset.fx + ".png";
+      if (last) {
+        scene.classList.add("won");
+        fx.classList.remove("fly");
+        fx.classList.add("raise");
+      } else {
+        flash(player, "act");
+        flash(fx, "fly");
+        if (!await wait(580)) return;
+        fx.classList.remove("fly");
+        flash(boss, "hit");
+        hp.style.width = move.dataset.hp + "%";
+        hp.classList.toggle("low", move.dataset.hp <= 30);
+      }
+      for (const c of letters[i]) {
+        c.classList.add("on");
+        if (!await wait(18)) return;
+      }
+      if (!await wait(1500)) return;
+    }
+    button.textContent = "Replay"; // stays on the last line, with the report held up
+    run++;
+  };
+
+  button.hidden = false;
+  button.addEventListener("click", () => button.textContent === "Skip" ? skip() : play());
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) button.textContent = "Replay";
+  else play();
 }
 
 // Command menu: arrow keys move the cursor, like it should

@@ -49,25 +49,48 @@ code { font-family: var(--mono); font-size: .85em; }
 .window a { text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
 .window a:hover { color: var(--yellow); }
 
-/* ---------- Title screen ---------- */
-.scene { position: relative; overflow: hidden; background: #213a96; height: clamp(400px, min(41.67vw, 64vh), 900px); }
-.stage { position: absolute; left: 0; bottom: 0; height: max(100%, 41.67vw); aspect-ratio: 480 / 200; background: url("art/lisbon.png") 0 0 / 100% 100%; image-rendering: pixelated; }
-.stage img { position: absolute; image-rendering: pixelated; }
-.tram { width: 14.6%; bottom: 1.5%; left: 0; animation: tram 34s linear infinite; }
-@keyframes tram { from { transform: translateX(-110%); } to { transform: translateX(690%); } }
-.cloud { width: 13.4%; animation: cloud 120s linear infinite; }
-.cloud-a { top: 38%; animation-delay: -50s; }
-.cloud-b { top: 27%; width: 9%; animation-duration: 170s; animation-delay: -140s; }
-@keyframes cloud { from { transform: translateX(-110%); } to { transform: translateX(1150%); } }
-.traveller { width: 5%; bottom: 7.5%; left: 60%; animation: bob 1.2s steps(2, jump-none) infinite; }
+/* ---------- Title screen: the boss battle ---------- */
+.scene { position: relative; overflow: hidden; container-type: size; height: clamp(400px, min(41.67vw, 62vh), 900px); background: #34183e url("art/dungeon.png") 50% 100% / cover; image-rendering: pixelated; }
+.scene img { position: absolute; image-rendering: pixelated; }
+.leds { position: absolute; inset: 0; background: url("art/dungeon-leds.png") 50% 100% / cover; animation: leds 1.4s steps(1) infinite; }
+@keyframes leds { 50% { opacity: 0; } }
+.title { position: absolute; top: clamp(14px, 4cqh, 40px); left: 0; right: 0; text-align: center; color: #fff; font-size: clamp(3rem, 7.4vw, 7rem); line-height: .85; text-shadow: .045em .045em 0 var(--ink); }
+.boss { position: absolute; bottom: 5cqh; left: calc(29% - 27cqh); height: 60cqh; aspect-ratio: 88 / 92; }
+.boss img { inset: 0; width: 100%; height: 100%; }
+.boss-up { animation: bob 1.6s steps(2, jump-none) infinite; }
+.boss-down, .won .boss-up { visibility: hidden; }
+.won .boss-down { visibility: visible; }
+.boss.hit { animation: hit .42s steps(6); }
+@keyframes hit { 0%, 100% { transform: none; filter: none; } 20%, 60% { transform: translateX(-4%); filter: brightness(2.2); } 40%, 80% { transform: translateX(3%); } }
+.foe { position: absolute; left: 20%; right: 20%; bottom: calc(100% + 1cqh); color: #fff; font: 400 1.15rem/1.2 var(--pixel); text-align: center; text-shadow: 2px 2px 0 var(--ink); }
+.hp { display: block; height: 14px; margin-top: 4px; background: var(--ink); border: 3px solid #fff; outline: 3px solid var(--ink); }
+.hp b { display: block; height: 100%; width: 100%; background: #5eeca0; transition: width .5s steps(8); }
+.hp b.low { background: #ff5a4c; }
+.won .hp b { width: 0; }
+.player { height: 26cqh; bottom: 6cqh; left: calc(74% - 13cqh); animation: bob 1.2s steps(2, jump-none) infinite; }
+.player.act { animation: act .4s steps(4); }
+@keyframes act { 50% { transform: translateX(-30%); } }
+.won .player { animation: cheer .5s steps(3) infinite alternate; }
+@keyframes cheer { to { transform: translateY(-14%); } }
+.fx { width: 11cqh; height: 11cqh; bottom: 18cqh; left: calc(74% - 22cqh); visibility: hidden; }
+.fx.fly { visibility: visible; animation: fly .6s linear; }
+@keyframes fly { 0% { left: calc(74% - 22cqh); bottom: 18cqh; } 50% { bottom: 38cqh; } 100% { left: calc(29% - 5cqh); bottom: 28cqh; } }
+.fx.raise { visibility: visible; left: calc(74% - 5.5cqh); bottom: 40cqh; }
 @keyframes bob { to { transform: translateY(-4%); } }
-.title { position: absolute; left: 37%; top: clamp(16px, 5%, 48px); right: var(--gutter); color: #fff; }
-.title h1 { font-size: clamp(3rem, 7.4vw, 7.5rem); line-height: .85; text-shadow: .045em .045em 0 var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .opening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; max-width: 1200px; margin: -14px auto 0; padding: 0 var(--gutter); }
-.dialogue p { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; max-width: 36em; }
-.dialogue .speaker { font: 400 1.2rem var(--pixel); color: var(--yellow); margin-bottom: 6px; }
-.dialogue i { font-style: normal; visibility: hidden; }
-.dialogue i.on { visibility: visible; }
+.moves { list-style: none; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.4; }
+.moves b { font: 400 1.35rem var(--pixel); color: var(--yellow); margin-right: 6px; }
+.moves i { font-style: normal; visibility: hidden; }
+.moves i.on { visibility: inherit; }
+.playing .moves { display: grid; } /* one move at a time, stacked so the window never changes size */
+.playing .moves li { grid-area: 1 / 1; visibility: hidden; }
+.playing .moves li.now { visibility: visible; }
+.playing .moves b { display: block; font-size: 1.6rem; margin-bottom: 4px; }
+.battle { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.battle-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font: 400 1.2rem var(--pixel); }
+.battle-button { font: inherit; min-height: 44px; padding: 0 18px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); cursor: pointer; }
+.battle-button:hover { background: #fff; }
 .command { list-style: none; }
 .command a { display: block; padding: 5px 0 5px 28px; font: 400 1.3rem var(--pixel); text-decoration: none; background: url("art/cursor.png") -40px 50% / 14px 18px no-repeat; }
 .command a:hover, .command a:focus-visible, .command:not(:hover):not(:focus-within) li:first-child a { background-position-x: 2px; }
@@ -192,11 +215,14 @@ html:has(.quest[open]) { overflow: hidden; }
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--ink); padding: 0 var(--gutter) 16px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 0; }
-  .scene { height: 455px; }
-  .stage { height: 370px; }
-  .traveller { left: 31%; }
-  .title { left: var(--gutter); top: 24px; }
-  .title h1 { font-size: clamp(3rem, 15.5vw, 5rem); }
+  .scene { height: 430px; }
+  .title { font-size: clamp(3rem, 15.5vw, 5rem); }
+  .boss { left: 3%; height: 54cqh; }
+  .player { left: auto; right: 5%; height: 23cqh; }
+  .fx { left: auto; right: 24%; }
+  .fx.fly { animation-name: fly-small; }
+  .fx.raise { left: auto; right: 11%; bottom: 34cqh; }
+  @keyframes fly-small { 0% { right: 24%; bottom: 18cqh; } 50% { bottom: 38cqh; } 100% { right: 62%; bottom: 28cqh; } }
   .tabs button { flex: 1; padding: 12px 8px; }
   .quest { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-width: 16px; border-image-width: 16px; }
   .quest-bar { gap: 12px 16px; }
@@ -213,5 +239,4 @@ html:has(.quest[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; }
-  .tram { left: 36%; } .cloud-a { left: 55%; } .cloud-b { left: 82%; }
 }
