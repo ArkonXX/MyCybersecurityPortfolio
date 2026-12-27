@@ -46,26 +46,26 @@ Service detection performed. Please report any incorrect results at https://nmap
 Nmap done: 1 IP address (1 host up) scanned in 13.87 seconds
 </code></pre>
 <p>Port 22 and port 80 open.</p>
-<p><img alt="Pasted image 20261224134154" src="img/oopsie-pasted-image-20261224134154.png" /></p>
+<p><img alt="Pasted image 20261224134154" src="img/oopsie-pasted-image-20261224134154.png"></p>
 <p>The page footer leaks the domain <code>megacorp.com</code>.</p>
-<p><img alt="Pasted image 20261224134614" src="img/oopsie-pasted-image-20261224134614.png" /></p>
+<p><img alt="Pasted image 20261224134614" src="img/oopsie-pasted-image-20261224134614.png"></p>
 <p>Added it to my local hosts file so the vhost resolves:</p>
-<pre><code class="language-shell">echo &quot;10.129.95.191 megacorp.com&quot; | sudo tee -a /etc/hosts
+<pre><code class="language-shell">echo "10.129.95.191 megacorp.com" | sudo tee -a /etc/hosts
 </code></pre>
 <p>The site runs PHP (confirmed by requesting <code>/index.php</code>):</p>
-<p><img alt="Pasted image 20261224134833" src="img/oopsie-pasted-image-20261224134833.png" /></p>
+<p><img alt="Pasted image 20261224134833" src="img/oopsie-pasted-image-20261224134833.png"></p>
 <p>Reading the page source, <code>script.js</code> references a login path under <code>/cdn-cgi/login/</code>:</p>
-<p><img alt="Pasted image 20261224135616" src="img/oopsie-pasted-image-20261224135616.png" /></p>
+<p><img alt="Pasted image 20261224135616" src="img/oopsie-pasted-image-20261224135616.png"></p>
 <p>Putting the two together gives a working login page at <code>/cdn-cgi/login/</code>:</p>
-<p><img alt="Pasted image 20261224135808" src="img/oopsie-pasted-image-20261224135808.png" /></p>
+<p><img alt="Pasted image 20261224135808" src="img/oopsie-pasted-image-20261224135808.png"></p>
 <h2>Foothold</h2>
 <p>Logged in as <strong>Guest</strong> and landed on the Repair Management System dashboard.</p>
-<p><img alt="Pasted image 20261224135922" src="img/oopsie-pasted-image-20261224135922.png" /></p>
+<p><img alt="Pasted image 20261224135922" src="img/oopsie-pasted-image-20261224135922.png"></p>
 <p>Poking around, two things stood out: I can view account details and I can upload files — but the upload needs super admin rights first.</p>
-<p><img alt="Pasted image 20261224144429" src="img/oopsie-pasted-image-20261224144429.png" /></p>
+<p><img alt="Pasted image 20261224144429" src="img/oopsie-pasted-image-20261224144429.png"></p>
 <p><strong>IDOR:</strong> changing the <code>id</code> parameter in the URL returns other accounts' data. Wrote a quick loop to pull every account and its access ID:</p>
-<pre><code class="language-shell">for ((id=1; id&lt;=100; id++)); do curl -s &quot;http://megacorp.com/cdn-cgi/login/admin.php?content=accounts&amp;id=$id&quot; \
-  -b &quot;role=guest; user=2233&quot; \
+<pre><code class="language-shell">for ((id=1; id&lt;=100; id++)); do curl -s "http://megacorp.com/cdn-cgi/login/admin.php?content=accounts&amp;id=$id" \
+  -b "role=guest; user=2233" \
   | grep -oP '(?&lt;=&lt;td&gt;)[^&lt;]+'; done
 34322
 admin
@@ -88,14 +88,14 @@ superadmin@megacorp.com
 </code></pre>
 <p>This gives me the <strong>super admin</strong> access ID (<code>86575</code>).</p>
 <p><strong>Cookie tampering:</strong> the app trusts the <code>role</code> and <code>user</code> cookies for authorization. Swapping them to <code>role=super admin; user=86575</code> unlocks the Uploads page.</p>
-<p><img alt="Pasted image 20261224144619" src="img/oopsie-pasted-image-20261224144619.png" /></p>
-<p><strong>Upload RCE:</strong> the form doesn't validate file type, so I uploaded <a href="https://github.com/pentestmonkey/php-reverse-shell/blob/master/php-reverse-shell.php">pentestmonkey's PHP reverse shell</a> after editing the IP/port, started a listener (<code>nc -lvnp 1234</code>), and triggered it from the uploads path to get a shell as <strong>www-data</strong>.</p>
-<p><img alt="Pasted image 20261224150531" src="img/oopsie-pasted-image-20261224150531.png" /></p>
+<p><img alt="Pasted image 20261224144619" src="img/oopsie-pasted-image-20261224144619.png"></p>
+<p><strong>Upload RCE:</strong> the form doesn't validate file type, so I uploaded <a href="https://github.com/pentestmonkey/php-reverse-shell/blob/master/php-reverse-shell.php" rel="noopener noreferrer">pentestmonkey's PHP reverse shell</a> after editing the IP/port, started a listener (<code>nc -lvnp 1234</code>), and triggered it from the uploads path to get a shell as <strong>www-data</strong>.</p>
+<p><img alt="Pasted image 20261224150531" src="img/oopsie-pasted-image-20261224150531.png"></p>
 <h2>Privilege escalation</h2>
 <p><strong>www-data → robert (user flag):</strong> the web root <code>/var/www</code> holds <code>db.php</code>.</p>
-<p><img alt="Pasted image 20261224151428" src="img/oopsie-pasted-image-20261224151428.png" /></p>
+<p><img alt="Pasted image 20261224151428" src="img/oopsie-pasted-image-20261224151428.png"></p>
 <p>It contains the MySQL credentials for the user <code>robert</code>:</p>
-<p><img alt="Pasted image 20261224151659" src="img/oopsie-pasted-image-20261224151659.png" /></p>
+<p><img alt="Pasted image 20261224151659" src="img/oopsie-pasted-image-20261224151659.png"></p>
 <p>The password is reused for robert's system account, so I SSH in as <strong>robert</strong> — that's the user flag.</p>
 <pre><code class="language-shell"># creds from db.php
 robert : M3g4C0rpUs3r!
@@ -106,8 +106,8 @@ robert : M3g4C0rpUs3r!
 <pre><code>264151     12 -rwsr-xr--   1 root     bugtracker          8792 Jan 25  2020 /usr/bin/bugtracker
 </code></pre>
 <p><code>bugtracker</code> is SUID root and builds its file path from unsanitised input (<code>cat /root/reports/&lt;id&gt;</code>). Passing <code>../root.txt</code> as the Bug ID breaks out of the reports directory and reads root-owned files — i.e. <strong>arbitrary file read as root</strong>, enough to grab the root flag (not a full root shell).</p>
-<p><img alt="Pasted image 20261224152834" src="img/oopsie-pasted-image-20261224152834.png" /></p>
-<p><img alt="Pasted image 20261224153001" src="img/oopsie-pasted-image-20261224153001.png" /></p>
+<p><img alt="Pasted image 20261224152834" src="img/oopsie-pasted-image-20261224152834.png"></p>
+<p><img alt="Pasted image 20261224153001" src="img/oopsie-pasted-image-20261224153001.png"></p>
 <h2>Where I got stuck</h2>
 <p>Spent ~30 minutes looking everywhere else before checking SUID binaries. Lesson below — that check should have been one of the first things I ran after getting a shell. </p>
 <h2>Lessons learned</h2>

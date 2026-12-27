@@ -28,8 +28,6 @@ START, END = "<!-- LAB-NOTES:START (auto, do not edit) -->", "<!-- LAB-NOTES:END
 ANCHOR = '<div class="writeup-list">'
 DIFF = {"very easy": "diff-easy", "easy": "diff-easy", "medium": "diff-medium", "hard": "diff-hard", "insane": "diff-hard"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-# Already published in full before "card" became the default, so they stay full without a `portfolio:` line.
-FULL_BEFORE = {"archetype", "funnel", "oopsie"}
 ATTRS = {**nh3.ALLOWED_ATTRIBUTES, "code": {"class"}, "th": {"align"}, "td": {"align"}}
 e = html.escape
 
@@ -150,7 +148,7 @@ def main(lab_dir, attachments):
         default_name = path.parent.name if path.stem.lower() in ("main report", "report", "notes") else path.stem
         default_name = re.sub(r"(?i)^lab note\s*[-:]?\s*", "", default_name) or default_name
         name = str(meta.get("name") or default_name).strip()
-        mode = str(meta.get("portfolio") or ("full" if slugify(name) in FULL_BEFORE else "card")).strip().lower()
+        mode = str(meta.get("portfolio") or "card").strip().lower()
         if mode not in ("card", "full"):
             continue
         difficulty = str(meta.get("difficulty") or "Unrated").strip().title()
