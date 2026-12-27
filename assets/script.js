@@ -223,3 +223,17 @@ document.querySelectorAll(".command").forEach(menu => {
     items[(items.indexOf(document.activeElement) + step + items.length) % items.length].focus();
   });
 });
+
+// Copy buttons: only shown where the browser can copy
+if (navigator.clipboard) document.querySelectorAll(".copy").forEach(button => {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "No luck";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 2000);
+  });
+});
