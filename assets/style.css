@@ -155,7 +155,6 @@ code { font-family: var(--mono); font-size: .85em; }
 .items { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
 .items h3 { font-size: 1.7rem; margin-bottom: 8px; }
 .items p { margin-bottom: 12px; }
-.items .stack { color: var(--soft); }
 
 /* Status screen */
 .status { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; }
