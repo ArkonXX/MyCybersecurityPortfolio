@@ -44,19 +44,31 @@
         <button type="button" class="again" hidden>Skip fight</button>
       </div>
       <div class="opening">
+        <!-- Battle menu: script.js moves the bars during the fight -->
         <div class="window intro">
+          <div class="hud" aria-hidden="true">
+            <span class="hud-name">Name</span>
+            <span>Coffee<i class="gauge coffee"><b></b></i></span>
+          </div>
           <h2>The Hero</h2>
           <p>Get stuck, have a coffee, try again. That's how I learned to build software, and how I'm learning to break it.</p>
           <a href="#about">More about me</a>
         </div>
-        <ul class="window command">
-          <li><a href="#quests">Quest log</a></li>
-          <li><a href="labs.html">Side quests</a></li>
-          <li><a href="#skills">Party</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#about">About me</a></li>
-          <li><a href="#contact">Talk</a></li>
-        </ul>
+        <div class="window stats">
+          <div class="hud" aria-hidden="true">
+            <span class="hud-hp">HP<strong><b class="hp-now">241</b>/ 999</strong><i class="gauge health"><b></b></i></span>
+            <span>Limit<i class="gauge limit"><b></b></i></span>
+            <span>Time<i class="gauge time"><b></b></i></span>
+          </div>
+          <ul class="command">
+            <li><a href="#quests">Quest log</a></li>
+            <li><a href="labs.html">Side quests</a></li>
+            <li><a href="#skills">Party</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About me</a></li>
+            <li><a href="#contact">Talk</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 

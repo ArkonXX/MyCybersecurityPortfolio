@@ -234,10 +234,28 @@ if (scene) {
     fx.classList.remove("slash", "fire");
   };
   const setHp = n => { hp.style.width = n + "%"; hp.classList.toggle("low", n <= 35); };
+  // The battle menu under the scene
+  const hud = document.querySelector(".opening");
+  const hpNow = hud.querySelector(".hp-now");
+  const gauge = (name, value, ms = 500) => {
+    const box = hud.querySelector("." + name);
+    box.firstElementChild.style.transitionDuration = ms + "ms";
+    box.firstElementChild.style.width = value + "%";
+    box.classList.toggle("full", value === 100);
+  };
+  const setHero = n => {
+    hpNow.textContent = n;
+    hpNow.classList.toggle("low", n < 300);
+    gauge("health", n / 9.99);
+  };
   const win = () => {
     run++;
     clear();
     setHp(0);
+    setHero(241);
+    gauge("limit", 0);
+    gauge("time", 100);
+    gauge("coffee", 100); // time for a refill
     scene.classList.add("won");
     button.textContent = "Fight again";
   };
@@ -246,8 +264,11 @@ if (scene) {
     const mine = ++run;
     // Waits, then says whether this fight is still the current one
     const wait = ms => new Promise(done => setTimeout(() => done(mine === run), ms));
-    const swing = async left => {
+    const swing = async (left, coffee) => {
       flash(player, "dash");
+      gauge("time", 0, 0);
+      gauge("coffee", coffee);
+      if (left === 0) gauge("limit", 0); // the last hit is the limit break
       if (!await wait(300)) return false;
       player.src = art("hero-swing");
       fx.src = art("fx-slash");
@@ -259,14 +280,17 @@ if (scene) {
       player.src = art("hero");
       if (!await wait(420)) return false;
       player.classList.remove("dash");
+      gauge("time", 100, 2100);
       return wait(600);
     };
-    const fire = async () => {
+    const fire = async (health, limit) => {
       fx.src = art("fx-fire");
       flash(fx, "fire");
       if (!await wait(580)) return false;
       fx.classList.remove("fire");
       flash(player, "burnt");
+      setHero(health);
+      gauge("limit", limit);
       if (!await wait(520)) return false;
       player.classList.remove("burnt");
       return wait(500);
@@ -275,8 +299,14 @@ if (scene) {
     clear();
     scene.classList.remove("won");
     setHp(100);
+    setHero(999);
+    gauge("limit", 0, 0);
+    gauge("coffee", 100);
+    gauge("time", 0, 0);
     button.textContent = "Skip fight";
-    if (await wait(900) && await swing(70) && await fire() && await swing(32) && await fire() && await swing(0)) win();
+    if (!await wait(50)) return;
+    gauge("time", 100, 850);
+    if (await wait(850) && await swing(70, 66) && await fire(620, 50) && await swing(32, 33) && await fire(241, 100) && await swing(0, 0)) win();
   };
 
   button.hidden = false;
