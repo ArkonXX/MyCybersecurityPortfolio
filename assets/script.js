@@ -303,7 +303,12 @@ if (scene) {
     button.textContent = "Skip fight";
     if (!await wait(50)) return;
     gauge("time", 100, 850);
-    if (await wait(850) && await swing(70) && await fire(620, 50) && await swing(32) && await fire(241, 100) && await swing(0)) win();
+    if (await wait(850)
+      && await swing(82) && await fire(810, 25)
+      && await swing(61) && await fire(620, 50)
+      && await swing(38) && await fire(430, 75)
+      && await swing(16) && await fire(241, 100)
+      && await swing(0)) win();
   };
 
   button.hidden = false;
