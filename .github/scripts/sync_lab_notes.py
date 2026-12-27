@@ -3,10 +3,10 @@
 Only notes in "05 - Labs & Writeups" made from the Lab Note Template
 (`template: lab-note`) whose front matter says `status: complete` are published. Everything else stays private and is never copied.
 
-  portfolio: full   -> the whole note is published as a write-up (default;
-                       retired machines and Starting Point only).
-  portfolio: card   -> only a card + a short page (name, OS, difficulty).
-                       Use this for active machines: nothing from the note body is published.
+  portfolio: full   -> the whole note is published as a write-up
+                       (retired machines and Starting Point only).
+  portfolio: card   -> only a card + a short page (name, OS, difficulty). The default,
+                       so nothing from the note body is published unless you ask for it.
   portfolio: none   -> never published, even when complete.
 
 Other optional keys: name, OS, difficulty, platform, date, summary.
@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import markdown
+import nh3
 import yaml
 
 SITE = Path(__file__).resolve().parents[2]
@@ -27,6 +28,9 @@ START, END = "<!-- LAB-NOTES:START (auto, do not edit) -->", "<!-- LAB-NOTES:END
 ANCHOR = '<div class="writeup-list">'
 DIFF = {"very easy": "diff-easy", "easy": "diff-easy", "medium": "diff-medium", "hard": "diff-hard", "insane": "diff-hard"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+# Already published in full before "card" became the default, so they stay full without a `portfolio:` line.
+FULL_BEFORE = {"archetype", "funnel", "oopsie"}
+ATTRS = {**nh3.ALLOWED_ATTRIBUTES, "code": {"class"}, "th": {"align"}, "td": {"align"}}
 e = html.escape
 
 
@@ -62,7 +66,11 @@ def body_to_html(body, attachments, img_out, slug):
     body = re.sub(r"!\[\[([^\]]+)\]\]", embed, body)
     body = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", body)
     body = re.sub(r"\[\[([^\]]+)\]\]", r"\1", body)
-    return markdown.markdown(body, extensions=["fenced_code", "tables"])
+    md = markdown.Markdown(extensions=["fenced_code", "tables"], extension_configs={"tables": {"use_align_attribute": True}})
+    # HTML typed in a note (an XSS payload, say) shows up as text instead of running
+    md.preprocessors.deregister("html_block")
+    md.inlinePatterns.deregister("html")
+    return nh3.clean(md.convert(body), attributes=ATTRS)  # also drops javascript: links
 
 
 def lesson(body):
@@ -86,6 +94,7 @@ def page(n, body_html):
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{e(n["name"])} | Notes from the lab</title>
   <link rel="stylesheet" href="../../assets/style.css">
@@ -138,12 +147,12 @@ def main(lab_dir, attachments):
             continue  # only notes made from the Lab Note Template
         if str(meta.get("status") or "").strip().lower() != "complete":
             continue
-        mode = str(meta.get("portfolio") or "full").strip().lower()
-        if mode not in ("card", "full"):
-            continue
         default_name = path.parent.name if path.stem.lower() in ("main report", "report", "notes") else path.stem
         default_name = re.sub(r"(?i)^lab note\s*[-:]?\s*", "", default_name) or default_name
         name = str(meta.get("name") or default_name).strip()
+        mode = str(meta.get("portfolio") or ("full" if slugify(name) in FULL_BEFORE else "card")).strip().lower()
+        if mode not in ("card", "full"):
+            continue
         difficulty = str(meta.get("difficulty") or "Unrated").strip().title()
         date = meta.get("date")
         if isinstance(date, str) and "{" in date or not isinstance(date, (str, datetime.date, datetime.datetime)):
