@@ -151,10 +151,13 @@ code { font-family: var(--mono); font-size: .85em; }
 .job { font: 400 1.05rem var(--pixel); color: var(--red); }
 .party p { color: var(--soft); margin-top: 4px; }
 
-/* Workshop */
-.items { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-.items h3 { font-size: 1.7rem; margin-bottom: 8px; }
-.items p { margin-bottom: 12px; }
+/* Experience: one chapter per job */
+.chapters { list-style: none; }
+.chapters li { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 40px; padding: 18px 0; }
+.chapters li + li { border-top: 2px solid var(--line); }
+.chapters h3 { font-size: 1.7rem; }
+.chapters p { max-width: 38em; }
+.chapters p + p { margin-top: 12px; }
 
 /* Status screen */
 .status { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; }
@@ -237,7 +240,7 @@ html:has(.quest[open]) { overflow: hidden; }
   .quest { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-width: 16px; border-image-width: 16px; }
   .quest-bar { gap: 12px 16px; }
   .quest-bar h2 { font-size: 1.6rem; }
-  .opening, .items, .status { grid-template-columns: 1fr; }
+  .opening, .chapters li, .status { grid-template-columns: 1fr; }
   .status { gap: 24px; }
   .window { padding: 0; border-width: 20px; border-image-width: 20px; }
   .writeup { grid-template-columns: auto 1fr; padding: 16px 0; background: none; }
