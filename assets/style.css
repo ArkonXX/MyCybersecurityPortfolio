@@ -178,7 +178,7 @@ code { font-family: var(--mono); font-size: .85em; }
 /* Game of the year: one save file per year */
 .saves { margin-top: 16px; }
 .saves h3 { font-size: 1.7rem; }
-.saves ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; list-style: none; }
+.saves ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; list-style: none; }
 .saves li { padding: 12px 14px 14px; background: var(--ink); border: 3px solid var(--line); }
 .saves li:first-child { border-color: var(--red); }
 .saves .state { display: block; }
@@ -245,7 +245,6 @@ html:has(.quest[open]) { overflow: hidden; }
   .party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
-  .saves ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .crystals { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
