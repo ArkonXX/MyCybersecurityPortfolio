@@ -138,10 +138,15 @@ code { font-family: var(--mono); font-size: .85em; }
 .diff-easy { color: #9ff0c0; } .diff-medium { color: var(--yellow); } .diff-hard { color: #ffb3a0; }
 
 /* Party menu */
-.party { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; list-style: none; }
-.party li { display: grid; grid-template-columns: 96px 1fr; gap: 20px; }
-.party img { width: 96px; image-rendering: pixelated; }
-.party li:hover img { animation: bob .5s steps(2, jump-none) infinite; }
+.party { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; list-style: none; }
+.portrait { display: grid; place-items: end center; height: 236px; margin-bottom: 14px; overflow: hidden; border: 3px solid #fff; outline: 3px solid var(--ink); background: url("art/dungeon.png") 50% 100% / auto 150%; image-rendering: pixelated; }
+.party li:nth-child(2) .portrait { background-position-x: 30%; }
+.party li:nth-child(3) .portrait { background-position-x: 72%; }
+.party li:nth-child(4) .portrait { background-position-x: 58%; }
+.portrait img { width: 231px; max-width: none; margin-bottom: 6px; image-rendering: pixelated; animation: bob 1.4s steps(2, jump-none) infinite; }
+.party li:nth-child(even) .portrait img { animation-delay: -.7s; }
+.party li:hover .portrait img { animation: strike .5s steps(5); }
+@keyframes strike { 40% { transform: translateY(-6%) scale(1.18); filter: brightness(1.5); } }
 .party h3 { font-size: 1.5rem; }
 .job { font: 400 1.05rem var(--pixel); color: var(--yellow); }
 .party p { color: var(--soft); margin-top: 4px; }
@@ -207,9 +212,11 @@ code { font-family: var(--mono); font-size: .85em; }
 html:has(.quest[open]) { overflow: hidden; }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 1190px) {
+  .party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1000px) {
   .crystals { grid-template-columns: 1fr; }
-  .party { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .nav-toggle { display: block; }
@@ -237,8 +244,7 @@ html:has(.quest[open]) { overflow: hidden; }
   .writeup { grid-template-columns: auto 1fr; padding: 16px 0; background: none; }
   .writeup .diff { grid-row: 1; grid-column: 2; }
   .writeup-body { grid-column: 1 / -1; }
-  .party li { grid-template-columns: 72px 1fr; gap: 14px; }
-  .party img { width: 72px; }
+  .party { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
