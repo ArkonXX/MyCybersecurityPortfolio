@@ -35,7 +35,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .nav { border-bottom: 3px solid #a3182c; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--gutter); background: var(--ink); color: #fff; }
 .brand { font: 400 1.5rem var(--pixel); text-decoration: none; }
 .brand-mark { display: none; }
-.nav-links { display: flex; gap: 28px; }
+.nav-links { display: flex; gap: clamp(14px, 2vw, 28px); white-space: nowrap; }
 .nav-links a { font: 400 1.1rem var(--pixel); text-decoration: none; padding: 8px 0; border-bottom: 3px solid transparent; }
 .nav-links a:hover, .nav-links a.active { color: var(--red); border-color: var(--red); }
 .nav-toggle { display: none; background: none; border: 0; color: #fff; font: 400 1.1rem var(--pixel); padding: 12px 0; cursor: pointer; }
