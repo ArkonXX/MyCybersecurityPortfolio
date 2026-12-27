@@ -90,7 +90,7 @@ code { font-family: var(--mono); font-size: .85em; }
 @keyframes bob { to { transform: translateY(-4%); } }
 .opening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px; max-width: 1200px; margin: -14px auto 0; padding: 0 var(--gutter); }
 .intro { display: flex; flex-direction: column; gap: 10px; }
-.intro h2 { font-size: 2.3rem; margin-top: -30px; text-shadow: 2px 2px 0 var(--ink); }
+.intro h2 { font-size: 2.3rem; margin-top: -4px; text-shadow: 2px 2px 0 var(--ink); }
 .intro p { font-size: clamp(1.25rem, 1.7vw, 1.4rem); line-height: 1.4; }
 .intro a { margin-top: auto; align-self: flex-start; font: 400 1.2rem var(--pixel); }
 /* The labels, numbers and bars along the top of the battle menu */
@@ -101,7 +101,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .hud .hp-now { font-weight: 400; }
 .hud .hp-now.low { color: #ffc46b; }
 .gauge { display: block; height: 20px; margin-top: 7px; padding: 2px; background: #3b3338; border: 3px solid #b9adb2; outline: 2px solid var(--ink); }
-.gauge b { display: block; width: 100%; height: 100%; background: linear-gradient(#ffe1b8, #c98a45); transition: width .5s steps(8); }
+.gauge b { display: block; width: 100%; height: 100%; transition: width .5s steps(8); }
 .health { height: 4px; padding: 0; border: 0; margin-top: 3px; }
 .health b { width: 24%; background: var(--red); }
 .limit b { width: 0; background: linear-gradient(#ffc4d6, #d8406c); }

@@ -255,7 +255,6 @@ if (scene) {
     setHero(241);
     gauge("limit", 0);
     gauge("time", 100);
-    gauge("coffee", 100); // time for a refill
     scene.classList.add("won");
     button.textContent = "Fight again";
   };
@@ -264,10 +263,9 @@ if (scene) {
     const mine = ++run;
     // Waits, then says whether this fight is still the current one
     const wait = ms => new Promise(done => setTimeout(() => done(mine === run), ms));
-    const swing = async (left, coffee) => {
+    const swing = async left => {
       flash(player, "dash");
       gauge("time", 0, 0);
-      gauge("coffee", coffee);
       if (left === 0) gauge("limit", 0); // the last hit is the limit break
       if (!await wait(300)) return false;
       player.src = art("hero-swing");
@@ -301,12 +299,11 @@ if (scene) {
     setHp(100);
     setHero(999);
     gauge("limit", 0, 0);
-    gauge("coffee", 100);
     gauge("time", 0, 0);
     button.textContent = "Skip fight";
     if (!await wait(50)) return;
     gauge("time", 100, 850);
-    if (await wait(850) && await swing(70, 66) && await fire(620, 50) && await swing(32, 33) && await fire(241, 100) && await swing(0, 0)) win();
+    if (await wait(850) && await swing(70) && await fire(620, 50) && await swing(32) && await fire(241, 100) && await swing(0)) win();
   };
 
   button.hidden = false;
