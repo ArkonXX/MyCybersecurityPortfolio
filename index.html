@@ -18,7 +18,7 @@
       <a href="#labs">Side quests</a>
       <a href="#skills">Party</a>
       <a href="#projects">Workshop</a>
-      <a href="#about">Status</a>
+      <a href="#about">About me</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -34,36 +34,27 @@
           <p>Security Analyst</p>
         </div>
         <div class="boss" aria-hidden="true">
-          <div class="foe"><span>Oopsie</span><i class="hp"><b></b></i></div>
+          <div class="foe"><span>Dragon</span><i class="hp"><b></b></i></div>
           <img class="boss-up" src="assets/art/boss.png" alt="">
           <img class="boss-down" src="assets/art/boss-down.png" alt="">
         </div>
         <img class="player" src="assets/art/hero.png" alt="" aria-hidden="true">
-        <img class="fx" src="assets/art/fx-scan.png" alt="" aria-hidden="true">
+        <p class="victory" aria-hidden="true">Victory!</p>
+        <img class="fx" src="assets/art/fx-slash.png" alt="" aria-hidden="true">
+        <button type="button" class="again" hidden>Skip fight</button>
       </div>
       <div class="opening">
-        <!-- The battle replays the Oopsie pentest. One <li> per move: data-fx is the picture in assets/art, data-hp what the boss has left. -->
-        <div class="window battle">
-          <h2 class="sr-only">A pentest, as a boss battle</h2>
-          <ol class="moves">
-            <li data-fx="scan" data-hp="88"><b>Recon</b> <span>Nunes casts nmap. Two ports open: SSH and a web server.</span></li>
-            <li data-fx="id" data-hp="70"><b>Enumeration</b> <span>Nunes changes one id in the URL. The super admin's access ID falls out.</span></li>
-            <li data-fx="cookie" data-hp="52"><b>Exploitation</b> <span>Nunes throws a tampered cookie. The server believes every word of it.</span></li>
-            <li data-fx="shell" data-hp="30"><b>Foothold</b> <span>Nunes uploads a PHP reverse shell. A shell opens as www-data.</span></li>
-            <li data-fx="key" data-hp="0"><b>Privilege escalation</b> <span>A reused password, then a careless SUID binary. The root flag is Nunes's.</span></li>
-            <li data-fx="report" data-hp="0"><b>Report</b> <span>Oopsie is down. Nunes writes it all up, so a defender can fix it.</span></li>
-          </ol>
-          <p class="battle-bar">
-            <a href="writeups/lab/oopsie.html">Read the write-up</a>
-            <button type="button" class="battle-button" hidden>Skip</button>
-          </p>
+        <div class="window intro">
+          <h2>About me</h2>
+          <p>I've spent my career building software. Now I want to know how it breaks, and how to defend it.</p>
+          <a href="#about">More about me</a>
         </div>
         <ul class="window command">
           <li><a href="#quests">Quest log</a></li>
           <li><a href="#labs">Side quests</a></li>
           <li><a href="#skills">Party</a></li>
           <li><a href="#projects">Workshop</a></li>
-          <li><a href="#about">Status</a></li>
+          <li><a href="#about">About me</a></li>
           <li><a href="#contact">Talk</a></li>
         </ul>
       </div>
@@ -152,7 +143,6 @@
             <span class="job">Thief</span>
             <h3>Breaking in</h3>
             <p>Recon and enumeration, web fuzzing, exploitation, and privilege escalation on Linux and Windows machines. I practise on Hack The Box.</p>
-            <p class="proof">Used in <a href="writeups/lab/oopsie.html">Oopsie</a> and <a href="writeups/lab/funnel.html">Funnel</a></p>
           </div>
         </li>
         <li>
@@ -161,7 +151,6 @@
             <span class="job">Knight</span>
             <h3>Defending</h3>
             <p>I work as a Security Analyst, so I see what attacks look like from the other side.</p>
-            <p class="proof">This one's the day job</p>
           </div>
         </li>
         <li>
@@ -170,7 +159,6 @@
             <span class="job">Engineer</span>
             <h3>Building</h3>
             <p>A decade of software development. I read code, write scripts, and automate the boring parts.</p>
-            <p class="proof">Used in <a href="https://github.com/ArkonXX/BudgetAPP_ForDummies" target="_blank" rel="noopener">BudgetAPP For Dummies</a></p>
           </div>
         </li>
         <li>
@@ -207,10 +195,9 @@
 
     <!-- Field notes: add a section here when the first story is ready. Page template: writeups/field/template.html -->
 
-    <!-- ============ STATUS (about) ============ -->
+    <!-- ============ ABOUT ME ============ -->
     <section id="about" class="section">
-      <h2 class="section-title">Status</h2>
-      <p class="section-intro">A bit about me.</p>
+      <h2 class="section-title">About me</h2>
       <div class="window status">
         <div class="status-card">
           <img src="assets/art/hero.png" alt="">
@@ -230,7 +217,6 @@
             <li>Go back to step 1.</li>
           </ol>
           <p>That loop has taught me every tool I use and built every system I've worked on. Now I'm using the same method on cybersecurity.</p>
-          <p>I've spent my career building software. Now I want to know how it breaks, and how to defend it.</p>
           <p>My focus is pentesting and red teaming, but I like spending time on the blue team too, because knowing how to defend makes you better at attacking.</p>
           <p>Outside of security I love to travel and play JRPGs. I'm a big Final Fantasy fan, which might explain why I don't mind grinding through a hard problem, or why this site looks like this. I like working with people who share what they know and aren't afraid to ask questions.</p>
         </div>

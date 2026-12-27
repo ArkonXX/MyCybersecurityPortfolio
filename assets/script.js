@@ -141,105 +141,76 @@ if (links && "IntersectionObserver" in window) {
   document.querySelectorAll("main > section").forEach(s => io.observe(s));
 }
 
-// Title screen: replay a real pentest as a boss battle. Without JS, or with reduced motion,
-// the whole log shows at once and the boss is already down.
-const battle = document.querySelector(".battle");
-if (battle) {
-  const scene = document.querySelector(".scene");
+// Title screen: hero against dragon. Plays once. Without JS, or with reduced motion, the dragon is already down.
+const scene = document.querySelector(".scene");
+if (scene) {
   const boss = scene.querySelector(".boss");
   const player = scene.querySelector(".player");
   const fx = scene.querySelector(".fx");
   const hp = scene.querySelector(".hp b");
-  const button = battle.querySelector(".battle-button");
-  const moves = [...battle.querySelectorAll(".moves li")];
-  let run = 0; // goes up on every start or skip, which stops the previous replay
+  const button = scene.querySelector(".again");
+  let run = 0; // goes up on every start or skip, which stops the previous fight
 
+  const art = name => "assets/art/" + name + ".png";
+  ["hero-swing", "fx-fire"].forEach(n => { new Image().src = art(n); });
   // Restart a CSS animation class
   const flash = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
   const clear = () => {
     boss.classList.remove("hit");
-    player.classList.remove("act");
-    fx.classList.remove("fly", "raise");
+    player.classList.remove("dash", "burnt");
+    player.src = art("hero");
+    fx.classList.remove("slash", "fire");
   };
-
-  // Wrap each letter once, so text can appear without moving the layout
-  const letters = moves.map(li => {
-    const line = li.querySelector("span");
-    const text = line.textContent;
-    const shown = document.createElement("span");
-    shown.setAttribute("aria-hidden", "true");
-    text.split(" ").forEach((word, i) => {
-      if (i) shown.append(" ");
-      const w = document.createElement("span");
-      w.style.whiteSpace = "nowrap";
-      [...word].forEach(ch => { const c = document.createElement("i"); c.className = "on"; c.textContent = ch; w.append(c); });
-      shown.append(w);
-    });
-    const spoken = document.createElement("span");
-    spoken.className = "sr-only";
-    spoken.textContent = text;
-    line.replaceChildren(spoken, shown);
-    return [...shown.querySelectorAll("i")];
-  });
-
-  // Jump to the last line
-  const skip = () => {
+  const setHp = n => { hp.style.width = n + "%"; hp.classList.toggle("low", n <= 35); };
+  const win = () => {
     run++;
     clear();
-    moves.forEach((m, i) => m.classList.toggle("now", i === moves.length - 1));
-    letters.flat().forEach(c => c.classList.add("on"));
-    fx.src = "assets/art/fx-report.png";
-    fx.classList.add("raise");
+    setHp(0);
     scene.classList.add("won");
-    hp.style.width = "0";
-    button.textContent = "Replay";
+    button.textContent = "Fight again";
   };
 
-  const play = async () => {
+  const fight = async () => {
     const mine = ++run;
-    // Waits, then says whether this replay is still the current one
+    // Waits, then says whether this fight is still the current one
     const wait = ms => new Promise(done => setTimeout(() => done(mine === run), ms));
+    const swing = async left => {
+      flash(player, "dash");
+      if (!await wait(300)) return false;
+      player.src = art("hero-swing");
+      fx.src = art("fx-slash");
+      flash(fx, "slash");
+      flash(boss, "hit");
+      setHp(left);
+      if (!await wait(300)) return false;
+      fx.classList.remove("slash");
+      player.src = art("hero");
+      if (!await wait(420)) return false;
+      player.classList.remove("dash");
+      return wait(600);
+    };
+    const fire = async () => {
+      fx.src = art("fx-fire");
+      flash(fx, "fire");
+      if (!await wait(580)) return false;
+      fx.classList.remove("fire");
+      flash(player, "burnt");
+      if (!await wait(520)) return false;
+      player.classList.remove("burnt");
+      return wait(500);
+    };
+
     clear();
     scene.classList.remove("won");
-    battle.classList.add("playing");
-    hp.style.width = "100%";
-    hp.classList.remove("low");
-    button.textContent = "Skip";
-    moves.forEach(m => m.classList.remove("now"));
-    letters.flat().forEach(c => c.classList.remove("on"));
-    if (!await wait(700)) return;
-
-    for (const [i, move] of moves.entries()) {
-      moves.forEach(m => m.classList.toggle("now", m === move));
-      const last = i === moves.length - 1;
-      fx.src = "assets/art/fx-" + move.dataset.fx + ".png";
-      if (last) {
-        scene.classList.add("won");
-        fx.classList.remove("fly");
-        fx.classList.add("raise");
-      } else {
-        flash(player, "act");
-        flash(fx, "fly");
-        if (!await wait(580)) return;
-        fx.classList.remove("fly");
-        flash(boss, "hit");
-        hp.style.width = move.dataset.hp + "%";
-        hp.classList.toggle("low", move.dataset.hp <= 30);
-      }
-      for (const c of letters[i]) {
-        c.classList.add("on");
-        if (!await wait(18)) return;
-      }
-      if (!await wait(1500)) return;
-    }
-    button.textContent = "Replay"; // stays on the last line, with the report held up
-    run++;
+    setHp(100);
+    button.textContent = "Skip fight";
+    if (await wait(900) && await swing(70) && await fire() && await swing(32) && await fire() && await swing(0)) win();
   };
 
   button.hidden = false;
-  button.addEventListener("click", () => button.textContent === "Skip" ? skip() : play());
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) button.textContent = "Replay";
-  else play();
+  button.addEventListener("click", () => scene.classList.contains("won") ? fight() : win());
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) win();
+  else fight();
 }
 
 // Command menu: arrow keys move the cursor, like it should
