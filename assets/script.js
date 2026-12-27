@@ -72,21 +72,20 @@ if (quest && quest.showModal) {
   });
 }
 
-// Quest log tabs. Without JS both panels simply show one after the other.
-const tabs = [...document.querySelectorAll(".tabs button")];
-const questLog = document.getElementById("quests");
+// Tabs in the quest log and the party. Without JS the panels simply show one after the other.
+const tabBars = [...document.querySelectorAll(".tabs")];
 let current = "";
-let openPanel = "";
 
 function markNav() {
-  const id = current === "quests" && openPanel === "labs" ? "labs" : current;
+  const labsOpen = document.getElementById("tab-labs")?.getAttribute("aria-selected") === "true";
+  const id = current === "quests" && labsOpen ? "labs" : current;
   document.querySelectorAll(".nav-links a").forEach(a =>
     a.classList.toggle("active", a.getAttribute("href") === "#" + id));
 }
 
 function openTab(id) {
-  openPanel = id;
-  tabs.forEach(t => {
+  const bar = document.querySelector(`.tabs [aria-controls="${id}"]`).parentElement;
+  [...bar.children].forEach(t => {
     const on = t.getAttribute("aria-controls") === id;
     t.setAttribute("aria-selected", on);
     t.tabIndex = on ? 0 : -1;
@@ -95,35 +94,42 @@ function openTab(id) {
   markNav();
 }
 
-if (tabs.length) {
-  const bar = tabs[0].parentElement;
-  bar.hidden = false;
-  bar.setAttribute("role", "tablist");
-  bar.setAttribute("aria-label", "Quest log");
-  questLog.classList.add("tabbed");
-  tabs.forEach((t, i) => {
-    const panel = document.getElementById(t.getAttribute("aria-controls"));
-    t.setAttribute("role", "tab");
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", t.id);
-    t.addEventListener("click", () => openTab(panel.id));
-    t.addEventListener("keydown", e => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const next = tabs[(i + 1) % tabs.length]; // two tabs, so both arrows swap
-      openTab(next.getAttribute("aria-controls"));
-      next.focus();
+if (tabBars.length) {
+  const panels = {}; // which panel each #link opens
+  tabBars.forEach(bar => {
+    const section = bar.closest("section");
+    const tabs = [...bar.children];
+    bar.hidden = false;
+    bar.setAttribute("role", "tablist");
+    bar.setAttribute("aria-label", section.querySelector("h2").textContent);
+    section.classList.add("tabbed");
+    tabs.forEach((t, i) => {
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("role", "tab");
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", t.id);
+      panels["#" + panel.id] = panel.id;
+      t.addEventListener("click", () => openTab(panel.id));
+      t.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = tabs[(i + 1) % tabs.length]; // two tabs, so both arrows swap
+        openTab(next.getAttribute("aria-controls"));
+        next.focus();
+      });
     });
+    const first = tabs[0].getAttribute("aria-controls");
+    panels["#" + section.id] = first;
+    openTab(first);
   });
   const go = hash => {
-    const id = { "#labs": "labs", "#certs": "certs", "#quests": "certs" }[hash];
+    const id = panels[hash];
     if (!id) return;
     openTab(id);
-    questLog.scrollIntoView();
+    document.getElementById(id).closest("section").scrollIntoView();
   };
-  openTab("certs");
   go(location.hash);
   addEventListener("popstate", () => { if (!closeQuest()) go(location.hash); });
-  document.querySelectorAll('a[href="#labs"], a[href="#certs"], a[href="#quests"]').forEach(a =>
+  document.querySelectorAll(Object.keys(panels).map(h => `a[href="${h}"]`).join()).forEach(a =>
     a.addEventListener("click", e => {
       e.preventDefault();
       if (location.hash !== a.hash) history.pushState(null, "", a.hash);

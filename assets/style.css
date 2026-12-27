@@ -104,13 +104,14 @@ code { font-family: var(--mono); font-size: .85em; }
 .sub { font-size: 1.7rem; margin: 40px 0 6px; }
 .sub + p { margin-bottom: 16px; }
 
-/* Quest log tabs */
+/* Tabs: quest log and party */
 .tabs { display: flex; gap: 8px; margin-top: 28px; }
 .tabs[hidden], .panel[hidden] { display: none; }
 .tabs button { font: 400 1.35rem var(--pixel); padding: 12px 24px; color: var(--text); background: var(--sheet); border: 3px solid var(--line); cursor: pointer; }
 .tabs button:hover { background: #34121a; }
 .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: #7a1222; color: #fff; box-shadow: inset 0 -5px 0 var(--red); }
 .tabbed .sub { margin-top: 24px; }
+.tabbed #party { margin-top: 24px; }
 .tabbed .panel { scroll-margin-top: 120px; }
 
 /* Main quest: one crystal per certification */
@@ -150,6 +151,13 @@ code { font-family: var(--mono); font-size: .85em; }
 .party h3 { font-size: 1.5rem; }
 .job { font: 400 1.05rem var(--pixel); color: var(--red); }
 .party p { color: var(--soft); margin-top: 4px; }
+
+.abilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; list-style: none; }
+.abilities > li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: start; }
+.abilities img { width: 132px; image-rendering: pixelated; }
+.abilities h4 { font: 400 1.5rem/1.1 var(--pixel); margin-bottom: 8px; }
+.abilities ul { list-style: none; }
+.abilities ul li { padding: 5px 0; line-height: 1.3; border-top: 2px solid var(--line); }
 
 /* Experience: one chapter per job */
 .chapters { list-style: none; }
@@ -255,7 +263,9 @@ html:has(.quest[open]) { overflow: hidden; }
   .writeup { grid-template-columns: auto 1fr; padding: 16px 0; background: none; }
   .writeup .diff { grid-row: 1; grid-column: 2; }
   .writeup-body { grid-column: 1 / -1; }
-  .party { grid-template-columns: 1fr; }
+  .party, .abilities { grid-template-columns: 1fr; }
+  .abilities > li { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
+  .abilities img { width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
