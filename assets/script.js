@@ -19,12 +19,10 @@ if (toggle && links) {
 const quest = document.querySelector(".quest");
 let leaving = false;
 
-// Called on popstate. True when the event belonged to the window, so the page should not scroll.
+// Called on popstate
 function closeQuest() {
-  if (leaving) { leaving = false; return true; }
-  if (!quest || !quest.open) return false;
-  quest.close();
-  return true;
+  if (leaving) { leaving = false; return; }
+  if (quest.open) quest.close();
 }
 
 async function openQuest(url) {
@@ -61,6 +59,7 @@ if (quest && quest.showModal) {
     try { await openQuest(a.href); } catch { location.href = a.href; }
     loading = false;
   }));
+  addEventListener("popstate", closeQuest);
   quest.querySelector(".quest-close").addEventListener("click", () => quest.close());
   quest.addEventListener("click", e => { // a click outside the window closes it
     const b = quest.getBoundingClientRect();
@@ -72,15 +71,16 @@ if (quest && quest.showModal) {
   });
 }
 
-// Tabs in the quest log and the party. Without JS the panels simply show one after the other.
+// The labs moved to their own page, so send old #labs links there
+if (location.hash === "#labs" && document.getElementById("quests")) location.replace("labs.html");
+
+// Tabs in the party. Without JS the panels simply show one after the other.
 const tabBars = [...document.querySelectorAll(".tabs")];
 let current = "";
 
 function markNav() {
-  const labsOpen = document.getElementById("tab-labs")?.getAttribute("aria-selected") === "true";
-  const id = current === "quests" && labsOpen ? "labs" : current;
   document.querySelectorAll(".nav-links a").forEach(a =>
-    a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    a.classList.toggle("active", a.getAttribute("href") === "#" + current));
 }
 
 function openTab(id) {
@@ -128,13 +128,79 @@ if (tabBars.length) {
     document.getElementById(id).closest("section").scrollIntoView();
   };
   go(location.hash);
-  addEventListener("popstate", () => { if (!closeQuest()) go(location.hash); });
+  addEventListener("popstate", () => go(location.hash));
   document.querySelectorAll(Object.keys(panels).map(h => `a[href="${h}"]`).join()).forEach(a =>
     a.addEventListener("click", e => {
       e.preventDefault();
       if (location.hash !== a.hash) history.pushState(null, "", a.hash);
       go(a.hash);
     }));
+}
+
+// Side quest filters. The options come from the data-* on each lab, and the choices are kept in the address.
+const filters = document.querySelector(".filters");
+if (filters) {
+  const labs = [...document.querySelectorAll(".writeup")];
+  const count = document.querySelector(".count");
+  const none = document.querySelector(".none");
+  const search = filters.elements.q;
+  const order = ["Very Easy", "Easy", "Medium", "Hard", "Insane"];
+  const groups = { difficulty: "Difficulty", os: "System", platform: "Platform" };
+  const params = new URLSearchParams(location.search);
+  const chosen = {};
+
+  const show = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    labs.forEach(lab => {
+      const text = lab.textContent.toLowerCase();
+      const on = Object.keys(groups).every(k => !chosen[k] || lab.dataset[k] === chosen[k])
+        && words.every(w => text.includes(w));
+      lab.hidden = !on;
+      if (on) shown++;
+    });
+    filters.querySelectorAll("button").forEach(b =>
+      b.setAttribute("aria-pressed", (chosen[b.dataset.group] || "") === b.dataset.value));
+    const total = labs.length + (labs.length === 1 ? " side quest" : " side quests");
+    count.textContent = shown === labs.length ? total : `${shown} of ${total}`;
+    none.hidden = shown > 0;
+    const query = new URLSearchParams();
+    Object.keys(groups).forEach(k => { if (chosen[k]) query.set(k, chosen[k]); });
+    if (search.value.trim()) query.set("q", search.value.trim());
+    history.replaceState(history.state, "", location.pathname + (query.size ? "?" + query : ""));
+  };
+
+  Object.entries(groups).forEach(([key, label]) => {
+    const values = [...new Set(labs.map(l => l.dataset[key]))].sort((a, b) => order.indexOf(a) - order.indexOf(b) || a.localeCompare(b));
+    chosen[key] = values.includes(params.get(key)) ? params.get(key) : "";
+    const field = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    const options = document.createElement("div");
+    legend.textContent = label;
+    options.className = "options";
+    ["", ...values].forEach(value => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = value || "All";
+      b.dataset.group = key;
+      b.dataset.value = value;
+      b.addEventListener("click", () => { chosen[key] = value; show(); });
+      options.append(b);
+    });
+    field.append(legend, options);
+    filters.append(field);
+  });
+  search.value = params.get("q") || "";
+  search.addEventListener("input", show);
+  filters.addEventListener("submit", e => e.preventDefault());
+  document.querySelector(".clear").addEventListener("click", () => {
+    Object.keys(chosen).forEach(k => { chosen[k] = ""; });
+    search.value = "";
+    show();
+    search.focus();
+  });
+  filters.hidden = false;
+  show();
 }
 
 // Highlight the section being read in the nav

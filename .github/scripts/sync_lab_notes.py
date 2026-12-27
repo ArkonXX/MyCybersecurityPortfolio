@@ -95,7 +95,7 @@ def page(n, body_html):
     <a class="brand" href="../../index.html"><span class="brand-mark">◈</span> Hugo Nunes</a>
   </header>
   <article class="article">
-    <a class="back" href="../../index.html#labs">← Back to the quest log</a>
+    <a class="back" href="../../labs.html">← Back to the side quests</a>
     <h1>{e(n["name"])}</h1>
     <div class="meta">
       <span class="platform">{e(n["platform"])}</span>
@@ -119,8 +119,8 @@ def card(n):
     learned = lesson(n["body"]) if n["full"] else ""
     loot = f'\n            <p class="loot"><b>Loot</b> {e(learned)}</p>' if learned else ""
     return f"""
-        <a class="writeup" href="writeups/lab/{n["slug"]}.html">
-          <span class="platform">{e(n["platform"])}</span>
+        <a class="writeup" data-platform="{e(n["platform"])}" data-os="{e(n["os"])}" data-difficulty="{e(n["difficulty"])}" href="writeups/lab/{n["slug"]}.html">
+          <span class="platform">{e(n["platform"])} <small>{e(n["os"])}</small></span>
           <div class="writeup-body">
             <h3>{e(n["name"])}</h3>
             <p>{e(line)}</p>{loot}
@@ -173,15 +173,15 @@ def main(lab_dir, attachments):
 
     notes.sort(key=lambda n: n["sort"], reverse=True)
     block = START + "".join(card(n) for n in notes) + "\n        " + END
-    index = SITE / "index.html"
-    text = index.read_text(encoding="utf-8")
+    labs = SITE / "labs.html"
+    text = labs.read_text(encoding="utf-8")
     if START in text:
         text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
     elif ANCHOR in text:
         text = text.replace(ANCHOR, ANCHOR + "\n        " + block, 1)
     else:
-        sys.exit("Could not find the lab list in index.html.")
-    index.write_text(text, encoding="utf-8")
+        sys.exit("Could not find the lab list in labs.html.")
+    labs.write_text(text, encoding="utf-8")
     print(f"Published {len(notes)} note(s): " + ", ".join(
         f'{n["name"]} ({"full" if n["full"] else "card"})' for n in notes))
 

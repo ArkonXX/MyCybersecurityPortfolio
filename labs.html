@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Side quests | Hugo Nunes</title>
+  <meta name="description" content="Lab write-ups by Hugo Nunes: how I solved each machine and challenge, including the dead ends.">
+  <link rel="icon" href="assets/art/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">Hugo Nunes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu">
+      <a href="index.html#quests">Quest log</a>
+      <a href="labs.html" class="active" aria-current="page">Side quests</a>
+      <a href="index.html#skills">Party</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#about">About me</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="labs">
+    <div class="section">
+      <h1 class="section-title">Side quests</h1>
+      <p class="section-intro">How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most. <a href="https://app.hackthebox.com/public/users/3898104" target="_blank" rel="noopener">See my Hack The Box profile</a></p>
+
+      <!-- script.js fills in the filters from the labs below, so new labs add their own options -->
+      <form class="filters" role="search" hidden>
+        <label class="search">Search <input type="search" name="q" placeholder="Try SSH or upload" autocomplete="off"></label>
+      </form>
+      <p class="count" role="status"></p>
+
+      <div class="window">
+        <div class="writeup-list">
+        <!-- LAB-NOTES:START (auto, do not edit) -->
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/oopsie.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Oopsie</h3>
+            <p>IDOR + cookie tampering to super admin, PHP upload RCE, credential reuse, SUID path traversal to root</p>
+            <p class="loot"><b>Loot</b> Think outside the box, and enumerate SUID binaries early — it would have saved me half an hour.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/funnel.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Funnel</h3>
+            <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
+            <p class="loot"><b>Loot</b> A service that&#x27;s &quot;only internal&quot; can be reached with a simple SSH port forward once you have an account on the machine.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <!-- LAB-NOTES:END -->
+        </div>
+        <p class="none" hidden>No side quests match. <button type="button" class="clear">Clear the filters</button></p>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="quest" aria-labelledby="quest-name">
+    <div class="quest-bar">
+      <h2 id="quest-name"></h2>
+      <a class="quest-full" href="#">Full page</a>
+      <button type="button" class="quest-close">Close</button>
+    </div>
+    <div class="quest-body" tabindex="0" role="region" aria-labelledby="quest-name"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
+    <p>Site built with help from AI. The labs and write-ups are my own work.</p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
