@@ -243,10 +243,3 @@ if (navigator.clipboard) document.querySelectorAll(".copy").forEach(button => {
     setTimeout(() => { button.textContent = "Copy"; }, 2000);
   });
 });
-
-// Shrink Steam's fixed-size cards to fit their boxes
-if ("ResizeObserver" in window) {
-  const ro = new ResizeObserver(entries => entries.forEach(e =>
-    e.target.style.setProperty("--fit", Math.min(1, e.contentRect.width / 646))));
-  document.querySelectorAll(".steam").forEach(box => ro.observe(box));
-}
