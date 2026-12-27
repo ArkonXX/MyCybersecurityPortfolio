@@ -175,6 +175,16 @@ code { font-family: var(--mono); font-size: .85em; }
 .bio p { margin-bottom: 14px; max-width: 38em; }
 .method { padding: 0 0 14px 1.4em; font: 400 1.35rem/1.5 var(--pixel); color: var(--red); }
 
+/* Game of the year: one save file per year */
+.saves { margin-top: 16px; }
+.saves h3 { font-size: 1.7rem; }
+.saves ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; list-style: none; }
+.saves li { padding: 12px 14px 14px; background: var(--ink); border: 3px solid var(--line); }
+.saves li:first-child { border-color: var(--red); }
+.saves .state { display: block; }
+.saves .state img { width: 26px; margin-left: 4px; image-rendering: pixelated; }
+.saves b { display: block; margin-top: 4px; font: 400 1.35rem/1.15 var(--pixel); }
+
 /* Contact */
 .contact { padding-bottom: clamp(56px, 8vw, 104px); }
 .camp { position: relative; container-type: size; height: clamp(200px, 26vw, 300px); overflow: hidden; border: 3px solid var(--ink); border-bottom: 0; background: url("art/camp.png") 50% 100% / cover; image-rendering: pixelated; }
@@ -235,6 +245,7 @@ html:has(.quest[open]) { overflow: hidden; }
   .party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
+  .saves ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .crystals { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -263,7 +274,7 @@ html:has(.quest[open]) { overflow: hidden; }
   .writeup { grid-template-columns: auto 1fr; padding: 16px 0; background: none; }
   .writeup .diff { grid-row: 1; grid-column: 2; }
   .writeup-body { grid-column: 1 / -1; }
-  .party, .abilities { grid-template-columns: 1fr; }
+  .party, .abilities, .saves ol { grid-template-columns: 1fr; }
   .abilities > li { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
   .abilities img { width: 84px; }
 }
