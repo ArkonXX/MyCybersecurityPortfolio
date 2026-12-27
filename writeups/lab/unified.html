@@ -24,6 +24,7 @@
     </div>
     <blockquote>
 <p><strong>TL;DR:</strong> UniFi on 8443 → Log4Shell (CVE-2021-44228) over LDAP → reverse shell as unifi → reset the admin password in MongoDB → log in as UniFi admin → root SSH password sitting in the controller settings → root</p>
+<p><strong>Note:</strong> I did this box across a few sessions, so it was respawned along the way. The target IP (<code>10.129.x.x</code>) and my VPN IP (<code>10.10.x.x</code>) are not the same in every screenshot and command.</p>
 </blockquote>
 <h2>Enumeration</h2>
 <pre><code class="language-shell">sudo nmap -sV -sC &lt;IP&gt;
