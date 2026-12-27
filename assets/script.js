@@ -225,12 +225,12 @@ if (scene) {
   let run = 0; // goes up on every start or skip, which stops the previous fight
 
   const art = name => "assets/art/" + name + ".png";
-  ["hero-swing", "hero-down", "hero-kneel", "fx-fire", "fx-wings"].forEach(n => { new Image().src = art(n); });
+  ["hero-swing", "hero-down", "hero-kneel", "hero-coffee", "hero-sip", "fx-fire", "fx-wings"].forEach(n => { new Image().src = art(n); });
   // Restart a CSS animation class
   const flash = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
   const clear = () => {
     boss.classList.remove("hit", "nudge");
-    player.classList.remove("dash", "burnt", "kneel", "limitbreak");
+    player.classList.remove("dash", "burnt", "kneel", "sip", "limitbreak");
     body.src = art("hero");
     fx.classList.remove("slash", "fire", "flip", "big");
     scene.classList.remove("fallen", "reborn", "speak", "quake");
@@ -294,7 +294,7 @@ if (scene) {
       player.classList.remove("burnt");
       return health === 0 || wait(500);
     };
-    // Down at 0 HP, up again on one knee, then back at full health with wings of fire
+    // Down at 0 HP, up again on one knee, a coffee, then back at full health with wings of fire
     const comeback = async () => {
       gauge("time", 0, 0);
       body.src = art("hero-down");
@@ -303,8 +303,14 @@ if (scene) {
       body.src = art("hero-kneel");
       player.classList.add("kneel");
       scene.classList.add("speak");
-      if (!await wait(1500)) return false;
+      if (!await wait(1100)) return false;
       player.classList.remove("kneel");
+      body.src = art("hero-coffee");
+      if (!await wait(900)) return false;
+      body.src = art("hero-sip");
+      player.classList.add("sip");
+      if (!await wait(1200)) return false;
+      player.classList.remove("sip");
       body.src = art("hero");
       scene.classList.remove("fallen");
       scene.classList.add("reborn", "quake");
