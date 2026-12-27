@@ -178,12 +178,15 @@ code { font-family: var(--mono); font-size: .85em; }
 /* Game of the year: one save file per year */
 .saves { margin-top: 16px; }
 .saves h3 { font-size: 1.7rem; }
-.saves ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; list-style: none; }
+.saves ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; list-style: none; }
 .saves li { padding: 12px 14px 14px; background: var(--ink); border: 3px solid var(--line); }
 .saves li:first-child { border-color: var(--red); }
 .saves .state { display: block; }
 .saves .state img { width: 26px; margin-left: 4px; image-rendering: pixelated; }
 .saves b { display: block; margin-top: 4px; font: 400 1.35rem/1.15 var(--pixel); }
+/* Steam's own card is always 646 x 190, so script.js sets --fit to shrink it to the box */
+.steam { position: relative; height: calc(190px * var(--fit, 1)); margin-top: 12px; overflow: hidden; }
+.steam iframe { position: absolute; border: 0; transform: scale(var(--fit, 1)); transform-origin: 0 0; }
 
 /* Contact */
 .contact { padding-bottom: clamp(56px, 8vw, 104px); }
@@ -245,7 +248,6 @@ html:has(.quest[open]) { overflow: hidden; }
   .party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
-  .saves ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .crystals { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
