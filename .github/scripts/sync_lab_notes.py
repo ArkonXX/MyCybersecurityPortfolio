@@ -88,6 +88,7 @@ def page(n, body_html):
         '<div class="callout">I\'m working on this one right now. The full write-up goes up once the machine '
         "retires, because Hack The Box asks that active machines stay spoiler free.</div>")
     date = f'<span class="tl-date">{e(n["date"])}</span>' if n["date"] else ""
+    tier = f'<span class="tier">{e(n["category"])}</span>' if n["category"] else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,6 +109,7 @@ def page(n, body_html):
       <span class="platform">{e(n["platform"])}</span>
       <span class="diff {n["diff_cls"]}">{e(n["difficulty"])}</span>
       <span class="tl-date">{e(n["os"])}</span>
+      {tier}
       {date}
       {status}
     </div>
@@ -124,12 +126,13 @@ def card(n):
     else:
         line = f'{n["os"]} machine, in progress. Write-up coming once it retires.'
     learned = lesson(n["body"]) if n["full"] else ""
+    tier = f'\n            <span class="tier">{e(n["category"])}</span>' if n["category"] else ""
     loot = f'\n            <p class="loot"><b>Loot</b> {e(learned)}</p>' if learned else ""
     return f"""
         <a class="writeup" data-platform="{e(n["platform"])}" data-os="{e(n["os"])}" data-difficulty="{e(n["difficulty"])}" href="writeups/lab/{n["slug"]}.html">
           <span class="platform">{e(n["platform"])} <small>{e(n["os"])}</small></span>
           <div class="writeup-body">
-            <h3>{e(n["name"])}</h3>
+            <h3>{e(n["name"])}</h3>{tier}
             <p>{e(line)}</p>{loot}
           </div>
           <span class="diff {n["diff_cls"]}">{e(n["difficulty"])}</span>
@@ -163,6 +166,7 @@ def main(lab_dir, attachments):
             os=str(meta.get("os") or "Unknown OS").strip(),
             difficulty=difficulty, diff_cls=DIFF.get(difficulty.lower(), "diff-medium"),
             platform=str(meta.get("platform") or "HTB").strip(),
+            category=str(meta.get("category") or "").strip(),
             date=str(date) if date else "", summary=str(meta.get("summary") or "").strip(),
             sort=sort,
         ))

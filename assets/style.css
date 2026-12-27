@@ -189,6 +189,9 @@ code { font-family: var(--mono); font-size: .85em; }
 .diff-easy { color: #9ff0c0; } .diff-medium { color: #ffc46b; } .diff-hard { color: #ffb3a0; }
 
 .platform small { display: block; font-size: 1rem; line-height: 1.2; color: var(--soft); }
+.tier, .pill { display: inline-block; font: 400 1rem var(--pixel); color: var(--soft); background: #281419; border: 2px solid var(--line); padding: 2px 9px; }
+.writeup .tier { margin: 2px 0 4px; }
+.pill-progress { color: var(--red); }
 
 /* Side quests page */
 .labs { min-height: calc(100vh - 160px); padding-bottom: clamp(56px, 8vw, 104px); }

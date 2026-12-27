@@ -42,8 +42,19 @@
           <span class="platform">HTB <small>Windows</small></span>
           <div class="writeup-body">
             <h3>Archetype</h3>
+            <span class="tier">Starting Point · Tier 2</span>
             <p>An anonymous SMB share leaks SQL Server service credentials; sysadmin rights turn that into RCE via xp_cmdshell, and the administrator password is left sitting in a PowerShell history file.</p>
             <p class="loot"><b>Loot</b> I need to start using winPEAS.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/unified.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Unified</h3>
+            <span class="tier">Starting Point · Tier 2</span>
+            <p>A UniFi Network controller vulnerable to Log4Shell (CVE-2021-44228) gives a shell; resetting the admin password in its MongoDB exposes the root SSH password stored in the controller settings.</p>
+            <p class="loot"><b>Loot</b> Don&#x27;t brute-force by reflex.</p>
           </div>
           <span class="diff diff-easy">Very Easy</span>
         </a>
@@ -51,6 +62,7 @@
           <span class="platform">HTB <small>Linux</small></span>
           <div class="writeup-body">
             <h3>Oopsie</h3>
+            <span class="tier">Starting Point · Tier 2</span>
             <p>IDOR + cookie tampering to super admin, PHP upload RCE, credential reuse, SUID path traversal to root</p>
             <p class="loot"><b>Loot</b> Think outside the box, and enumerate SUID binaries early — it would have saved me half an hour.</p>
           </div>
@@ -60,6 +72,7 @@
           <span class="platform">HTB <small>Linux</small></span>
           <div class="writeup-body">
             <h3>Funnel</h3>
+            <span class="tier">Starting Point · Tier 1</span>
             <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
             <p class="loot"><b>Loot</b> A service that&#x27;s &quot;only internal&quot; can be reached with a simple SSH port forward once you have an account on the machine.</p>
           </div>
