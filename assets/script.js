@@ -218,20 +218,22 @@ const scene = document.querySelector(".scene");
 if (scene) {
   const boss = scene.querySelector(".boss");
   const player = scene.querySelector(".player");
+  const body = player.querySelector("img");
   const fx = scene.querySelector(".fx");
   const hp = scene.querySelector(".hp b");
   const button = scene.querySelector(".again");
   let run = 0; // goes up on every start or skip, which stops the previous fight
 
   const art = name => "assets/art/" + name + ".png";
-  ["hero-swing", "fx-fire"].forEach(n => { new Image().src = art(n); });
+  ["hero-swing", "hero-down", "hero-kneel", "fx-fire", "fx-wings"].forEach(n => { new Image().src = art(n); });
   // Restart a CSS animation class
   const flash = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
   const clear = () => {
-    boss.classList.remove("hit");
-    player.classList.remove("dash", "burnt");
-    player.src = art("hero");
-    fx.classList.remove("slash", "fire");
+    boss.classList.remove("hit", "nudge");
+    player.classList.remove("dash", "burnt", "kneel", "limitbreak");
+    body.src = art("hero");
+    fx.classList.remove("slash", "fire", "flip", "big");
+    scene.classList.remove("fallen", "reborn", "speak", "quake");
   };
   const setHp = n => { hp.style.width = n + "%"; hp.classList.toggle("low", n <= 35); };
   // The battle menu under the scene
@@ -252,7 +254,7 @@ if (scene) {
     run++;
     clear();
     setHp(0);
-    setHero(241);
+    setHero(999);
     gauge("limit", 0);
     gauge("time", 100);
     scene.classList.add("won");
@@ -266,16 +268,15 @@ if (scene) {
     const swing = async left => {
       flash(player, "dash");
       gauge("time", 0, 0);
-      if (left === 0) gauge("limit", 0); // the last hit is the limit break
       if (!await wait(300)) return false;
-      player.src = art("hero-swing");
+      body.src = art("hero-swing");
       fx.src = art("fx-slash");
       flash(fx, "slash");
       flash(boss, "hit");
       setHp(left);
       if (!await wait(300)) return false;
       fx.classList.remove("slash");
-      player.src = art("hero");
+      body.src = art("hero");
       if (!await wait(420)) return false;
       player.classList.remove("dash");
       gauge("time", 100, 2100);
@@ -291,6 +292,51 @@ if (scene) {
       gauge("limit", limit);
       if (!await wait(520)) return false;
       player.classList.remove("burnt");
+      return health === 0 || wait(500);
+    };
+    // Down at 0 HP, up again on one knee, then back at full health with wings of fire
+    const comeback = async () => {
+      gauge("time", 0, 0);
+      body.src = art("hero-down");
+      scene.classList.add("fallen");
+      if (!await wait(1900)) return false;
+      body.src = art("hero-kneel");
+      player.classList.add("kneel");
+      scene.classList.add("speak");
+      if (!await wait(1500)) return false;
+      player.classList.remove("kneel");
+      body.src = art("hero");
+      scene.classList.remove("fallen");
+      scene.classList.add("reborn", "quake");
+      gauge("limit", 100);
+      gauge("time", 100, 900);
+      for (const n of [111, 333, 555, 777, 999]) {
+        setHero(n);
+        if (!await wait(120)) return false;
+      }
+      return wait(1000);
+    };
+    // Four fast cuts, the last one twice as big
+    const limitBreak = async () => {
+      scene.classList.remove("speak", "quake");
+      gauge("limit", 0, 1200);
+      gauge("time", 0, 0);
+      player.classList.add("limitbreak");
+      if (!await wait(300)) return false;
+      fx.src = art("fx-slash");
+      for (const [i, left] of [30, 20, 10, 0].entries()) {
+        body.src = art("hero-swing");
+        fx.classList.toggle("flip", i % 2 === 1);
+        fx.classList.toggle("big", left === 0);
+        flash(fx, "slash");
+        flash(boss, left === 0 ? "hit" : "nudge"); // only the last cut flashes, fast flashing is unsafe
+        if (left === 0) flash(scene, "quake");
+        setHp(left);
+        if (!await wait(230)) return false;
+        body.src = art("hero");
+        if (!await wait(left === 10 ? 420 : 110)) return false;
+      }
+      fx.classList.remove("slash");
       return wait(500);
     };
 
@@ -304,11 +350,10 @@ if (scene) {
     if (!await wait(50)) return;
     gauge("time", 100, 850);
     if (await wait(850)
-      && await swing(82) && await fire(810, 25)
-      && await swing(61) && await fire(620, 50)
-      && await swing(38) && await fire(430, 75)
-      && await swing(16) && await fire(241, 100)
-      && await swing(0)) win();
+      && await swing(82) && await fire(640, 25)
+      && await swing(61) && await fire(280, 50)
+      && await swing(40) && await fire(0, 75)
+      && await comeback() && await limitBreak()) win();
   };
 
   button.hidden = false;

@@ -71,11 +71,43 @@ code { font-family: var(--mono); font-size: .85em; }
 .won .hp b { width: 0; }
 /* --home and --reach are where the hero stands and where the swing lands */
 .scene { --home: calc(74% - 39.7cqh); --reach: calc(29% + 4cqh); }
-.player { height: 46cqh; bottom: 5cqh; left: var(--home); animation: bob 1.2s steps(2, jump-none) infinite; }
+.player { position: absolute; height: 46cqh; aspect-ratio: 96 / 64; bottom: 5cqh; left: var(--home); animation: bob 1.2s steps(2, jump-none) infinite; }
 .player.dash { animation: dash 1s; }
 @keyframes dash { 0%, 100% { left: var(--home); transform: none; } 15% { transform: translateY(-14%); } 30%, 62% { left: var(--reach); transform: none; } 80% { transform: translateY(-10%); } }
 .player.burnt { animation: burnt .5s steps(1); }
 @keyframes burnt { 0%, 50% { opacity: .2; transform: translateX(3%); } 25%, 75% { opacity: 1; } }
+.player img { inset: 0; width: 100%; height: 100%; }
+/* The hero goes down at 0 HP, kneels, then gets back up with wings of fire */
+.veil { position: absolute; inset: 0; background: #0a0508; opacity: 0; transition: opacity .6s steps(6); }
+.fallen .veil { opacity: .82; }
+.reborn .veil { opacity: .55; }
+.fallen .boss { filter: brightness(.45); }
+.boss { transition: filter .6s steps(6); }
+.fallen .player { animation: fall .5s steps(5); }
+@keyframes fall { from { transform: translate(-12%, -26%); } 70% { transform: none; } 85% { transform: translateY(-5%); } }
+.fallen .player.kneel { animation: strain .24s steps(2, jump-none) infinite; }
+@keyframes strain { to { transform: translateX(1.2%); } }
+.wings { position: absolute; left: -24%; bottom: 0; width: 145.83%; aspect-ratio: 140 / 92; background: url("art/fx-wings.png") 0 0 / 300% 100%; transform-origin: 50% 35%; visibility: hidden; }
+.reborn .wings, .won .wings { visibility: visible; animation: flames .36s steps(3, jump-none) infinite; }
+.reborn .wings { animation: flames .36s steps(3, jump-none) infinite, unfold .5s steps(6); }
+@keyframes flames { to { background-position-x: 100%; } }
+@keyframes unfold { from { transform: scale(0, .3); } 70% { transform: scale(1.35); } }
+.beam { position: absolute; left: 4%; width: 90%; bottom: -12%; height: 100cqh; background: linear-gradient(90deg, #d6283000 12%, #d62830 12% 24%, #ff7830 24% 36%, #ffce60 36% 44%, #fff8dc 44% 56%, #ffce60 56% 64%, #ff7830 64% 76%, #d62830 76% 88%, #d6283000 88%); transform: scaleX(0); }
+.reborn .beam { animation: beam 1s steps(10); }
+@keyframes beam { from { transform: scaleX(.05); } 25% { transform: scaleX(1.25); } 60% { transform: scaleX(.9); } to { transform: scaleX(0); } }
+.quake { animation: quake .5s steps(1); }
+@keyframes quake { 0%, 40%, 80% { transform: translate(5px, -4px); } 20%, 60% { transform: translate(-5px, 4px); } }
+.hero { overflow-x: clip; }
+.shout { position: absolute; left: 10%; right: 0; top: 40cqh; text-align: center; font: 400 clamp(1.8rem, 9cqh, 3.4rem)/1 var(--pixel); color: #fff; text-shadow: 3px 3px 0 var(--ink); visibility: hidden; }
+.speak .shout { visibility: visible; animation: speak .7s steps(12); }
+@keyframes speak { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+/* Limit break: he stays on the dragon for four cuts */
+.player.limitbreak { left: var(--reach); animation: leap .3s steps(6); }
+@keyframes leap { from { left: var(--home); } 50% { transform: translateY(-30%); } to { left: var(--reach); } }
+.fx.flip { transform: scaleX(-1); }
+.fx.big { scale: 1.5; translate: -12cqh 0; }
+.boss.nudge { animation: nudge .3s steps(4); }
+@keyframes nudge { 30% { transform: translateX(-5%); } 70% { transform: translateX(3%); } }
 .won .player { animation: cheer .5s steps(3) infinite alternate; }
 @keyframes cheer { to { transform: translateY(-10%); } }
 .fx { visibility: hidden; }
@@ -103,7 +135,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .gauge { display: block; height: 20px; margin-top: 7px; padding: 2px; background: #3b3338; border: 3px solid #b9adb2; outline: 2px solid var(--ink); }
 .gauge b { display: block; width: 100%; height: 100%; transition: width .5s steps(8); }
 .health { height: 4px; padding: 0; border: 0; margin-top: 3px; }
-.health b { width: 24%; background: var(--red); }
+.health b { width: 100%; background: var(--red); }
 .limit b { width: 0; background: linear-gradient(#ffc4d6, #d8406c); }
 .limit.full b { animation: limit .3s steps(2, jump-none) infinite; }
 @keyframes limit { to { background: linear-gradient(#fff, #ffc46b); } }
@@ -302,6 +334,7 @@ html:has(.quest[open]) { overflow: hidden; }
   .hud > span { flex-basis: 80px; }
   .intro h2 { font-size: 2rem; }
   .victory { top: 46cqh; left: 42%; }
+  .shout { top: 34cqh; left: 16px; text-align: left; font-size: 1.8rem; }
   .again { top: 31cqh; right: 10px; }
   .tabs button { flex: 1; padding: 12px 8px; }
   .search, .search input { width: 100%; }
