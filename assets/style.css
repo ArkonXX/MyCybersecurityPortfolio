@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { color: var(--text); background: var(--page) url("art/tile.png") 0 0 / 96px; image-rendering: pixelated; font: 1.1875rem/1.5 var(--body); }
+body { color: var(--text); background: var(--page) url("art/tile.png") 0 0 / 240px; image-rendering: pixelated; font: 1.1875rem/1.5 var(--body); }
 img { image-rendering: auto; }
 h1, h2, h3 { font-family: var(--pixel); font-weight: 400; line-height: 1.1; text-wrap: balance; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -35,7 +35,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .nav { border-bottom: 3px solid #a3182c; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--gutter); background: var(--ink); color: #fff; }
 .brand { font: 400 1.5rem var(--pixel); text-decoration: none; }
 .brand-mark { display: none; }
-.nav-links { display: flex; gap: 28px; }
+.nav-links { display: flex; gap: clamp(14px, 2vw, 28px); white-space: nowrap; }
 .nav-links a { font: 400 1.1rem var(--pixel); text-decoration: none; padding: 8px 0; border-bottom: 3px solid transparent; }
 .nav-links a:hover, .nav-links a.active { color: var(--red); border-color: var(--red); }
 .nav-toggle { display: none; background: none; border: 0; color: #fff; font: 400 1.1rem var(--pixel); padding: 12px 0; cursor: pointer; }
@@ -71,11 +71,46 @@ code { font-family: var(--mono); font-size: .85em; }
 .won .hp b { width: 0; }
 /* --home and --reach are where the hero stands and where the swing lands */
 .scene { --home: calc(74% - 39.7cqh); --reach: calc(29% + 4cqh); }
-.player { height: 46cqh; bottom: 5cqh; left: var(--home); animation: bob 1.2s steps(2, jump-none) infinite; }
+.player { position: absolute; height: 46cqh; aspect-ratio: 96 / 64; bottom: 5cqh; left: var(--home); animation: bob 1.2s steps(2, jump-none) infinite; }
 .player.dash { animation: dash 1s; }
 @keyframes dash { 0%, 100% { left: var(--home); transform: none; } 15% { transform: translateY(-14%); } 30%, 62% { left: var(--reach); transform: none; } 80% { transform: translateY(-10%); } }
 .player.burnt { animation: burnt .5s steps(1); }
 @keyframes burnt { 0%, 50% { opacity: .2; transform: translateX(3%); } 25%, 75% { opacity: 1; } }
+.player img { inset: 0; width: 100%; height: 100%; }
+/* The hero goes down at 0 HP, kneels, then gets back up with wings of fire */
+.veil { position: absolute; inset: 0; background: #0a0508; opacity: 0; transition: opacity .6s steps(6); }
+.fallen .veil { opacity: .82; }
+.reborn .veil { opacity: .55; }
+.fallen .boss { filter: brightness(.45); }
+.boss { transition: filter .6s steps(6); }
+.fallen .player { animation: fall .5s steps(5); }
+@keyframes fall { from { transform: translate(-12%, -26%); } 70% { transform: none; } 85% { transform: translateY(-5%); } }
+.fallen .player.kneel { animation: strain .24s steps(2, jump-none) infinite; }
+@keyframes strain { to { transform: translateX(1.2%); } }
+.fallen .player:has([src*="coffee"]) { animation: none; }
+.fallen .player.sip { animation: gulp .4s steps(2, jump-none) infinite; }
+@keyframes gulp { to { transform: translateY(-2%); } }
+.wings { position: absolute; left: -24%; bottom: 0; width: 145.83%; aspect-ratio: 140 / 92; background: url("art/fx-wings.png") 0 0 / 300% 100%; transform-origin: 50% 35%; visibility: hidden; }
+.reborn .wings, .won .wings { visibility: visible; animation: flames .36s steps(3, jump-none) infinite; }
+.reborn .wings { animation: flames .36s steps(3, jump-none) infinite, unfold .5s steps(6); }
+@keyframes flames { to { background-position-x: 100%; } }
+@keyframes unfold { from { transform: scale(0, .3); } 70% { transform: scale(1.35); } }
+.beam { position: absolute; left: 4%; width: 90%; bottom: -12%; height: 100cqh; background: linear-gradient(90deg, #d6283000 12%, #d62830 12% 24%, #ff7830 24% 36%, #ffce60 36% 44%, #fff8dc 44% 56%, #ffce60 56% 64%, #ff7830 64% 76%, #d62830 76% 88%, #d6283000 88%); transform: scaleX(0); }
+.reborn .beam { animation: beam 1s steps(10); }
+@keyframes beam { from { transform: scaleX(.05); } 25% { transform: scaleX(1.25); } 60% { transform: scaleX(.9); } to { transform: scaleX(0); } }
+.quake { animation: quake .5s steps(1); }
+@keyframes quake { 0%, 40%, 80% { transform: translate(5px, -4px); } 20%, 60% { transform: translate(-5px, 4px); } }
+.hero { overflow-x: clip; }
+.shout { position: absolute; left: 10%; right: 0; top: 40cqh; text-align: center; font: 400 clamp(1.8rem, 9cqh, 3.4rem)/1 var(--pixel); color: #fff; text-shadow: 3px 3px 0 var(--ink); visibility: hidden; }
+.speak .shout { visibility: visible; animation: speak .7s steps(12); }
+@keyframes speak { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+/* Limit break: he stays on the dragon for four cuts */
+.player.limitbreak { left: var(--reach); animation: leap .3s steps(6); }
+@keyframes leap { from { left: var(--home); } 50% { transform: translateY(-30%); } to { left: var(--reach); } }
+.fx.flip { transform: scaleX(-1); }
+.fx.big { scale: 1.5; translate: -12cqh 0; }
+.boss.nudge { animation: nudge .3s steps(4); }
+@keyframes nudge { 30% { transform: translateX(-5%); } 70% { transform: translateX(3%); } }
 .won .player { animation: cheer .5s steps(3) infinite alternate; }
 @keyframes cheer { to { transform: translateY(-10%); } }
 .fx { visibility: hidden; }
@@ -88,11 +123,27 @@ code { font-family: var(--mono); font-size: .85em; }
 .again { position: absolute; right: 16px; top: 16px; z-index: 2; min-height: 44px; padding: 0 14px; font: 400 1.1rem var(--pixel); color: #fff; background: var(--ink); border: 3px solid #fff; cursor: pointer; }
 .again:hover { color: var(--ink); background: var(--red); }
 @keyframes bob { to { transform: translateY(-4%); } }
-.opening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; max-width: 1200px; margin: -14px auto 0; padding: 0 var(--gutter); }
-.intro { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.intro h2 { font-size: 2rem; color: var(--red); }
-.intro p { font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.4; max-width: 32em; }
-.intro a { margin-top: auto; font: 400 1.2rem var(--pixel); }
+.opening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px; max-width: 1200px; margin: -14px auto 0; padding: 0 var(--gutter); }
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.intro h2 { font-size: 2.3rem; margin-top: -4px; text-shadow: 2px 2px 0 var(--ink); }
+.intro p { font-size: clamp(1.25rem, 1.7vw, 1.4rem); line-height: 1.4; }
+.intro a { margin-top: auto; align-self: flex-start; font: 400 1.2rem var(--pixel); }
+/* The labels, numbers and bars along the top of the battle menu */
+.hud { display: flex; align-items: flex-start; gap: 20px; font: 400 1.1rem/1 var(--pixel); color: var(--red); text-shadow: 2px 2px 0 var(--ink); }
+.hud > span { flex: 0 1 130px; }
+.hud .hud-name, .hud .hud-hp { flex: 1 1 0; }
+.hud strong { display: block; margin-top: 5px; font-size: 1.75rem; font-weight: 400; color: #fff; text-align: right; }
+.hud .hp-now { font-weight: 400; }
+.hud .hp-now.low { color: #ffc46b; }
+.gauge { display: block; height: 20px; margin-top: 7px; padding: 2px; background: #3b3338; border: 3px solid #b9adb2; outline: 2px solid var(--ink); }
+.gauge b { display: block; width: 100%; height: 100%; transition: width .5s steps(8); }
+.health { height: 4px; padding: 0; border: 0; margin-top: 3px; }
+.health b { width: 100%; background: var(--red); }
+.limit b { width: 0; background: linear-gradient(#ffc4d6, #d8406c); }
+.limit.full b { animation: limit .3s steps(2, jump-none) infinite; }
+@keyframes limit { to { background: linear-gradient(#fff, #ffc46b); } }
+.time b { background: linear-gradient(#d4ffe6, #4fc98a); }
+.stats .command { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 16px; }
 .command { list-style: none; }
 .command a { display: block; padding: 5px 0 5px 28px; font: 400 1.3rem var(--pixel); text-decoration: none; background: url("art/cursor.png") -40px 50% / 14px 18px no-repeat; }
 .command a:hover, .command a:focus-visible, .command:not(:hover):not(:focus-within) li:first-child a { background-position-x: 2px; }
@@ -104,7 +155,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .sub { font-size: 1.7rem; margin: 40px 0 6px; }
 .sub + p { margin-bottom: 16px; }
 
-/* Tabs: quest log and party */
+/* Tabs: party */
 .tabs { display: flex; gap: 8px; margin-top: 28px; }
 .tabs[hidden], .panel[hidden] { display: none; }
 .tabs button { font: 400 1.35rem var(--pixel); padding: 12px 24px; color: var(--text); background: var(--sheet); border: 3px solid var(--line); cursor: pointer; }
@@ -124,10 +175,9 @@ code { font-family: var(--mono); font-size: .85em; }
 .state { font: 400 1.05rem var(--pixel); color: var(--soft); }
 .now .state, .state-live { color: var(--red); }
 
-/* Side quests (generated by .github/scripts/sync_lab_notes.py, keep these class names) */
+/* Side quests (generated by .github/scripts/sync_lab_notes.py, keep these class names and data-* names) */
 .writeup-list { display: grid; gap: 4px; }
-.writeup { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px 18px; padding: 16px 12px 16px 34px; text-decoration: none; background: url("art/cursor.png") -40px 24px / 14px 18px no-repeat; }
-.writeup + .writeup { border-top: 2px solid var(--line); }
+.writeup { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 2px 18px; padding: 16px 12px 16px 34px; text-decoration: none; background: url("art/cursor.png") -40px 24px / 14px 18px no-repeat; }
 .writeup:hover, .writeup:focus-visible { background-position-x: 6px; }
 .window .writeup:hover { color: #fff; }
 .writeup:hover h3 { color: var(--red); }
@@ -137,6 +187,31 @@ code { font-family: var(--mono); font-size: .85em; }
 .writeup .loot b { font: 400 1.05rem var(--pixel); color: var(--red); margin-right: 6px; }
 .platform, .diff { font: 400 1.1rem/1.75rem var(--pixel); }
 .diff-easy { color: #9ff0c0; } .diff-medium { color: #ffc46b; } .diff-hard { color: #ffb3a0; }
+
+.platform small { display: block; font-size: 1rem; line-height: 1.2; color: var(--soft); }
+.tier, .pill { display: inline-block; font: 400 1rem var(--pixel); color: var(--soft); background: #281419; border: 2px solid var(--line); padding: 2px 9px; }
+.writeup .tier { margin: 2px 0 4px; }
+.pill-progress { color: var(--red); }
+
+/* Side quests page */
+.labs { min-height: calc(100vh - 160px); padding-bottom: clamp(56px, 8vw, 104px); }
+.labs .section { padding-top: clamp(36px, 5vw, 64px); }
+.filters { display: flex; flex-wrap: wrap; gap: 16px 36px; align-items: end; }
+.filters[hidden], .writeup[hidden] { display: none; }
+.filters fieldset { border: 0; min-width: 0; }
+.filters legend, .search { font: 400 1.1rem var(--pixel); color: var(--red); }
+.filters legend { padding-bottom: 6px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+.options button, .search input, .clear { min-height: 44px; padding: 0 14px; font: 400 1.1rem var(--pixel); color: var(--text); background: var(--sheet); border: 3px solid var(--line); }
+.options button, .clear { cursor: pointer; }
+.options button:hover, .clear:hover { border-color: var(--red); }
+.options [aria-pressed="true"] { background: #7a1222; border-color: var(--red); }
+.search input { display: block; width: min(280px, 100%); margin-top: 6px; font: 400 1.1rem var(--body); }
+.search input::placeholder { color: var(--soft); opacity: .8; }
+.count { margin: 22px 0 10px; font: 400 1.15rem var(--pixel); }
+.none { padding: 18px 8px; }
+.clear { margin-left: 10px; }
+.writeup:not([hidden]):not(:first-child) { border-top: 2px solid var(--line); }
 
 /* Party menu */
 .party { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; list-style: none; }
@@ -261,9 +336,15 @@ html:has(.quest[open]) { overflow: hidden; }
   .fx.slash { left: 18%; width: 38cqh; height: 38cqh; bottom: 6cqh; }
   .fx.fire { width: 18cqh; animation-name: fire-small; }
   @keyframes fire-small { from { left: 50%; bottom: 32cqh; } to { left: 74%; bottom: 12cqh; } }
+  .hud { gap: 12px; }
+  .hud > span { flex-basis: 80px; }
+  .intro h2 { font-size: 2rem; }
   .victory { top: 46cqh; left: 42%; }
+  .shout { top: 34cqh; left: 16px; text-align: left; font-size: 1.8rem; }
   .again { top: 31cqh; right: 10px; }
   .tabs button { flex: 1; padding: 12px 8px; }
+  .search, .search input { width: 100%; }
+  .writeup .platform small { display: inline; }
   .quest { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-width: 16px; border-image-width: 16px; }
   .quest-bar { gap: 12px 16px; }
   .quest-bar h2 { font-size: 1.6rem; }

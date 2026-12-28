@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Side quests | Hugo Nunes</title>
+  <meta name="description" content="Lab write-ups by Hugo Nunes: how I solved each machine and challenge, including the dead ends.">
+  <link rel="icon" href="assets/art/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">Hugo Nunes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu">
+      <a href="index.html#quests">Certifications</a>
+      <a href="labs.html" class="active" aria-current="page">Lab write-ups</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#about">About me</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="labs">
+    <div class="section">
+      <h1 class="section-title">Side quests</h1>
+      <p class="section-intro">How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most. <a href="https://app.hackthebox.com/public/users/3898104" target="_blank" rel="noopener">See my Hack The Box profile</a></p>
+
+      <!-- script.js fills in the filters from the labs below, so new labs add their own options -->
+      <form class="filters" role="search" hidden>
+        <label class="search">Search <input type="search" name="q" placeholder="Try SSH or upload" autocomplete="off"></label>
+      </form>
+      <p class="count" role="status"></p>
+
+      <div class="window">
+        <div class="writeup-list">
+        <!-- LAB-NOTES:START (auto, do not edit) -->
+        <a class="writeup" data-platform="HTB" data-os="Windows" data-difficulty="Very Easy" href="writeups/lab/archetype.html">
+          <span class="platform">HTB <small>Windows</small></span>
+          <div class="writeup-body">
+            <h3>Archetype</h3>
+            <span class="tier">Starting Point · Tier 2</span>
+            <p>An anonymous SMB share leaks SQL Server service credentials; sysadmin rights turn that into RCE via xp_cmdshell, and the administrator password is left sitting in a PowerShell history file.</p>
+            <p class="loot"><b>Loot</b> I need to start using winPEAS.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/included.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Included</h3>
+            <span class="tier">Starting Point · Tier 2</span>
+            <p>LFI on index.php?file= exposed .htpasswd - TFTP on UDP/69 let me upload a PHP reverse shell, which I triggered through the LFI to get www-data. Reused the password to become mike, then abused mike&#x27;s membership in the lxd group to mount the host filesystem in a privileged container and read the root flag.</p>
+            <p class="loot"><b>Loot</b> Now I understand that these machines are the Starting Point — they&#x27;re where I learn new things for my arsenal.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/unified.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Unified</h3>
+            <span class="tier">Starting Point · Tier 2</span>
+            <p>A UniFi Network controller vulnerable to Log4Shell (CVE-2021-44228) gives a shell; resetting the admin password in its MongoDB exposes the root SSH password stored in the controller settings.</p>
+            <p class="loot"><b>Loot</b> Don&#x27;t brute-force by reflex.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/oopsie.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Oopsie</h3>
+            <span class="tier">Starting Point · Tier 2</span>
+            <p>IDOR + cookie tampering to super admin, PHP upload RCE, credential reuse, SUID path traversal to root</p>
+            <p class="loot"><b>Loot</b> Think outside the box, and enumerate SUID binaries early — it would have saved me half an hour.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/funnel.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Funnel</h3>
+            <span class="tier">Starting Point · Tier 1</span>
+            <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
+            <p class="loot"><b>Loot</b> A service that&#x27;s &quot;only internal&quot; can be reached with a simple SSH port forward once you have an account on the machine.</p>
+          </div>
+          <span class="diff diff-easy">Very Easy</span>
+        </a>
+        <!-- LAB-NOTES:END -->
+        </div>
+        <p class="none" hidden>No side quests match. <button type="button" class="clear">Clear the filters</button></p>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="quest" aria-labelledby="quest-name">
+    <div class="quest-bar">
+      <h2 id="quest-name"></h2>
+      <a class="quest-full" href="#">Full page</a>
+      <button type="button" class="quest-close">Close</button>
+    </div>
+    <div class="quest-body" tabindex="0" role="region" aria-labelledby="quest-name"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

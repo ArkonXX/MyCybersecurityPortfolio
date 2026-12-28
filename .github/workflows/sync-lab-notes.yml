@@ -18,11 +18,20 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # No token is kept on disk: persist-credentials is off, and only the last step can push.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Before the vault is here, and only the exact files listed in requirements.txt
+      - name: Install the Markdown tools
+        run: |
+          pip install --quiet --require-hashes --only-binary=:all: -r .github/scripts/requirements.txt
 
       - name: Check out the lab folder only
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           repository: ArkonXX/ObsidianRepo
           token: ${{ secrets.LAB_NOTES_TOKEN }}
           path: vault
@@ -33,16 +42,18 @@ jobs:
 
       - name: Build notes
         run: |
-          pip install --quiet markdown pyyaml
           python3 .github/scripts/sync_lab_notes.py "vault/SecOps Notes/05 - Labs & Writeups" "vault/SecOps Notes/99 - Attachments"
           rm -rf vault
 
       - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add index.html writeups/lab
+          git add labs.html writeups/lab
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -m "Sync lab notes"
+          gh auth setup-git
           git pull --rebase
           git push

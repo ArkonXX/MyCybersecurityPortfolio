@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hugo Nunes | Security Analyst</title>
   <meta name="description" content="Hugo Nunes, security analyst in Lisbon: lab write-ups, experience, certifications and skills, told as a JRPG quest log.">
@@ -14,9 +15,9 @@
     <a class="brand" href="#top">Hugo Nunes</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="nav-links" id="menu">
-      <a href="#quests">Quest log</a>
-      <a href="#labs">Side quests</a>
-      <a href="#skills">Party</a>
+      <a href="#quests">Certifications</a>
+      <a href="labs.html">Lab write-ups</a>
+      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#about">About me</a>
       <a href="#contact">Contact</a>
@@ -33,30 +34,47 @@
           <h1>Hugo Nunes</h1>
           <p>Security Analyst</p>
         </div>
+        <i class="veil"></i>
         <div class="boss" aria-hidden="true">
           <div class="foe"><span>Dragon</span><i class="hp"><b></b></i></div>
           <img class="boss-up" src="assets/art/boss.png" alt="">
           <img class="boss-down" src="assets/art/boss-down.png" alt="">
         </div>
-        <img class="player" src="assets/art/hero.png" alt="" aria-hidden="true">
+        <div class="player" aria-hidden="true">
+          <i class="beam"></i>
+          <i class="wings"></i>
+          <img src="assets/art/hero.png" alt="">
+        </div>
+        <p class="shout" aria-hidden="true">Get back up.</p>
         <p class="victory" aria-hidden="true">Victory!</p>
         <img class="fx" src="assets/art/fx-slash.png" alt="" aria-hidden="true">
         <button type="button" class="again" hidden>Skip fight</button>
       </div>
       <div class="opening">
+        <!-- Battle menu: script.js moves the bars during the fight -->
         <div class="window intro">
-          <h2>About me</h2>
-          <p>Get stuck, have a coffee, try again. That's how I learned to build software, and how I'm learning to break it.</p>
+          <div class="hud" aria-hidden="true">
+            <span class="hud-name">Name</span>
+          </div>
+          <h2>ArkonXX</h2>
+          <p>Every boss has a weakness. Get back up until you find it.</p>
           <a href="#about">More about me</a>
         </div>
-        <ul class="window command">
-          <li><a href="#quests">Quest log</a></li>
-          <li><a href="#labs">Side quests</a></li>
-          <li><a href="#skills">Party</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#about">About me</a></li>
-          <li><a href="#contact">Talk</a></li>
-        </ul>
+        <div class="window stats">
+          <div class="hud" aria-hidden="true">
+            <span class="hud-hp">HP<strong><b class="hp-now">999</b>/ 999</strong><i class="gauge health"><b></b></i></span>
+            <span>Limit<i class="gauge limit"><b></b></i></span>
+            <span>Time<i class="gauge time"><b></b></i></span>
+          </div>
+          <ul class="command">
+            <li><a href="#quests">Quest log</a></li>
+            <li><a href="labs.html">Side quests</a></li>
+            <li><a href="#skills">Party</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About me</a></li>
+            <li><a href="#contact">Talk</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -64,14 +82,7 @@
     <section id="quests" class="section">
       <h2 class="section-title">Quest log</h2>
 
-      <!-- script.js turns the two panels into tabs. #certs and #labs open them directly. -->
-      <div class="tabs" hidden>
-        <button type="button" id="tab-certs" aria-controls="certs">Main quest</button>
-        <button type="button" id="tab-labs" aria-controls="labs">Side quests</button>
-      </div>
-
       <!-- Main quest: certifications. When one is done, use crystal-lit.png and write "Cleared". -->
-      <div class="panel" id="certs">
       <h3 class="sub">Main quest: certifications</h3>
       <p>Three crystals, in order.</p>
       <ol class="window crystals">
@@ -100,35 +111,14 @@
           </div>
         </li>
       </ol>
-      </div>
 
-      <div class="panel" id="labs">
+      <!-- Side quests live on their own page, labs.html -->
       <h3 class="sub">Side quests: lab write-ups</h3>
-      <p>How I solved each machine and challenge, including the dead ends. I find the mistakes teach me the most. <a href="https://app.hackthebox.com/public/users/3898104" target="_blank" rel="noopener">See my Hack The Box profile</a></p>
+      <p>How I solved each machine and challenge, including the dead ends.</p>
       <div class="window">
-      <div class="writeup-list">
-        <!-- LAB-NOTES:START (auto, do not edit) -->
-        <a class="writeup" href="writeups/lab/oopsie.html">
-          <span class="platform">HTB</span>
-          <div class="writeup-body">
-            <h3>Oopsie</h3>
-            <p>IDOR + cookie tampering to super admin, PHP upload RCE, credential reuse, SUID path traversal to root</p>
-            <p class="loot"><b>Loot</b> Think outside the box, and enumerate SUID binaries early — it would have saved me half an hour.</p>
-          </div>
-          <span class="diff diff-easy">Very Easy</span>
-        </a>
-        <a class="writeup" href="writeups/lab/funnel.html">
-          <span class="platform">HTB</span>
-          <div class="writeup-body">
-            <h3>Funnel</h3>
-            <p>Anonymous FTP → default password in a mail backup → SSH as christine → port forward to an internal PostgreSQL</p>
-            <p class="loot"><b>Loot</b> A service that&#x27;s &quot;only internal&quot; can be reached with a simple SSH port forward once you have an account on the machine.</p>
-          </div>
-          <span class="diff diff-easy">Very Easy</span>
-        </a>
-        <!-- LAB-NOTES:END -->
-      </div>
-      </div>
+        <ul class="command">
+          <li><a href="labs.html">Open the side quests</a></li>
+        </ul>
       </div>
     </section>
 
@@ -341,18 +331,9 @@
   </main>
 
   <!-- Side quest window: script.js loads a write-up into it. Without JS the links open the full page. -->
-  <dialog class="quest" aria-labelledby="quest-name">
-    <div class="quest-bar">
-      <h2 id="quest-name"></h2>
-      <a class="quest-full" href="#">Full page</a>
-      <button type="button" class="quest-close">Close</button>
-    </div>
-    <div class="quest-body" tabindex="0" role="region" aria-labelledby="quest-name"></div>
-  </dialog>
 
   <footer class="footer">
     <p>Made with care (and a lot of coffee) by Nunes · <span id="year"></span></p>
-    <p>Site built with help from AI. The labs and write-ups are my own work.</p>
   </footer>
 
   <script src="assets/script.js"></script>
