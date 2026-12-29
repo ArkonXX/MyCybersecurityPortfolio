@@ -38,6 +38,15 @@
       <div class="window">
         <div class="writeup-list">
         <!-- LAB-NOTES:START (auto, do not edit) -->
+        <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Easy" href="writeups/lab/cap.html">
+          <span class="platform">HTB <small>Linux</small></span>
+          <div class="writeup-body">
+            <h3>Cap</h3>
+            <p>The Security Dashboard saves each scan as a downloadable packet capture at /data/&lt;id&gt;. Changing the id to 0 is an IDOR that returns an earlier capture holding nathan&#x27;s FTP login in clear text. The same password works over SSH for the user flag, and python3.8 carries the cap_setuid capability, which lets nathan set uid 0 and get a root shell.</p>
+            <p class="loot"><b>Loot</b> Trust your gut and go where it tells you, but double-check the simple, normal things before sinking time into a hard path.</p>
+          </div>
+          <span class="diff diff-easy">Easy</span>
+        </a>
         <a class="writeup" data-platform="HTB" data-os="Linux" data-difficulty="Very Easy" href="writeups/lab/base.html">
           <span class="platform">HTB <small>Linux</small></span>
           <div class="writeup-body">
